@@ -23,7 +23,7 @@ Zayavkalar Excelda qölda yozilib, bölimdan bölimga alohida fayllarda yuradi. 
 | ------------------------------------------------ | ------------------------------------------------ |
 | ![Yetkazish röyxati](docs/images/deliveries.png) | ![Zayavka sahifasi](docs/images/requisition.png) |
 
-Foydalanish: [docs/qollanma.md](docs/qollanma.md)
+Foydalanish: [docs/qollanma.md](docs/qollanma.md). Rahbariyat uchun taqdimot: [docs/ZavodAI-taqdimot.pptx](docs/ZavodAI-taqdimot.pptx)
 
 ## Ishga tushirish
 

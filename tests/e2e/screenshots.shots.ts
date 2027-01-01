@@ -18,9 +18,9 @@ const SHOTS: {
   { file: "requisition", role: "planner", url: "/requisitions", open: /^Z-0009$/, height: 900 },
   {
     file: "requisition-decision",
-    role: "finance",
+    role: "director",
     url: "/requisitions",
-    open: /^Z-0006$/,
+    open: /^Z-0009$/,
     height: 900,
   },
   { file: "stock", role: "planner", url: "/items?problems=1", height: 800 },
