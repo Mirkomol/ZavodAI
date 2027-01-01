@@ -2,6 +2,9 @@ import { and, eq } from "drizzle-orm";
 import { GrammyError } from "grammy";
 import { describe, expect, it, vi } from "vitest";
 import { addDays, todayIn } from "@/lib/dates";
+import uz from "@/messages/uz.json";
+import type { Model } from "@/modules/ai/provider";
+import { publishReport } from "@/modules/ai/reports";
 import { getDashboard, listOrderReadiness } from "@/modules/analytics/service";
 import {
   getDelivery,
@@ -32,9 +35,10 @@ import {
 } from "@/modules/requisitions/service";
 import { createBot, messageSender } from "@/modules/telegram/bot";
 import { createLinkCode, findLinkedUser, redeemLinkCode, unlink } from "@/modules/telegram/links";
-import { dispatchTelegram, type SendResult } from "@/modules/telegram/outbox";
+import { dispatchTelegram, type SendMessage, type SendResult } from "@/modules/telegram/outbox";
 import { useTestDatabase } from "../helpers/database";
 import { fixtures } from "../helpers/fixtures";
+import { chats, refuses, writes } from "../helpers/model";
 
 const TZ = "Asia/Tashkent";
 const APP_URL = "http://zavod.test";
@@ -214,6 +218,11 @@ describe("muddat tekshiruvi", () => {
   });
 });
 
+const isPng = (photo?: Uint8Array) =>
+  Buffer.from(photo ?? [])
+    .subarray(1, 4)
+    .toString() === "PNG";
+
 describe("Telegram", () => {
   const connect = async (role: Role, chatId: string) =>
     redeemLinkCode(t.db, await createLinkCode(t.as(role), "ru"), chatId);
@@ -251,7 +260,7 @@ describe("Telegram", () => {
     const before = await draft();
     await step("planner", before);
     const send = vi.fn(async (): Promise<SendResult> => "sent");
-    expect(await dispatchTelegram(t.db, send, APP_URL)).toBe(0);
+    expect(await dispatchTelegram(t.db, send, { appUrl: APP_URL, timeZone: TZ })).toBe(0);
 
     await connect("director", "20");
     const id = await draft();
@@ -259,14 +268,28 @@ describe("Telegram", () => {
     const { number } = await load(id);
     // Ikki jarayon bir vaqtda ishlasa ham xabar takrorlanmaydi.
     const sent = await Promise.all([
-      dispatchTelegram(t.db, send, APP_URL),
-      dispatchTelegram(t.db, send, APP_URL),
+      dispatchTelegram(t.db, send, { appUrl: APP_URL, timeZone: TZ }),
+      dispatchTelegram(t.db, send, { appUrl: APP_URL, timeZone: TZ }),
     ]);
     expect(sent[0] + sent[1]).toBe(1);
-    expect(send).toHaveBeenCalledExactlyOnceWith(
-      "20",
-      `${number} ждёт вашего решения (Руководитель).\n${APP_URL}/requisitions/${id}`,
-    );
+    expect(send).toHaveBeenCalledExactlyOnceWith("20", {
+      text: `${number} ждёт вашего решения (Руководитель).\n${APP_URL}/requisitions/${id}`,
+    });
+  });
+
+  it("hisobot dashboard rasmi va xodim tilidagi AI xulosasi bilan keladi", async () => {
+    await connect("director", "20");
+    await clearQueue();
+    const note = (summary: string) => ({ summary, actions: ["Birinchi ish"] });
+    const model = writes({ uz: note("Holat yaxshi"), ru: note("Всё хорошо") });
+    await publishReport(t.db, model, "daily", TZ);
+    const send = vi.fn<SendMessage>(async () => "sent");
+    expect(await dispatchTelegram(t.db, send, { appUrl: APP_URL, timeZone: TZ })).toBe(1);
+    const [chatId, message] = send.mock.calls[0] ?? [];
+    expect(chatId).toBe("20");
+    expect(message?.text).toContain("Всё хорошо");
+    expect(message?.text).toContain("1. Birinchi ish");
+    expect(isPng(message?.photo)).toBe(true);
   });
 
   it("vaqtinchalik xatoda qayta urinadi, urinish tugasa töxtaydi", async () => {
@@ -275,8 +298,8 @@ describe("Telegram", () => {
     const id = await draft();
     await step("planner", id);
     const send = vi.fn(async (): Promise<SendResult> => "failed");
-    await dispatchTelegram(t.db, send, APP_URL);
-    await dispatchTelegram(t.db, send, APP_URL);
+    await dispatchTelegram(t.db, send, { appUrl: APP_URL, timeZone: TZ });
+    await dispatchTelegram(t.db, send, { appUrl: APP_URL, timeZone: TZ });
     expect(send).toHaveBeenCalledTimes(1);
 
     const mine = and(
@@ -289,7 +312,7 @@ describe("Telegram", () => {
         .update(notifications)
         .set({ telegramNextAt: new Date(0) })
         .where(mine);
-      await dispatchTelegram(t.db, send, APP_URL);
+      await dispatchTelegram(t.db, send, { appUrl: APP_URL, timeZone: TZ });
     }
     expect(send).toHaveBeenCalledTimes(MAX_TELEGRAM_ATTEMPTS);
     const [row] = await t.db.select().from(notifications).where(mine);
@@ -300,7 +323,7 @@ describe("Telegram", () => {
     await connect("director", "20");
     await clearQueue();
     await makeDue();
-    await dispatchTelegram(t.db, async () => "blocked", APP_URL);
+    await dispatchTelegram(t.db, async () => "blocked", { appUrl: APP_URL, timeZone: TZ });
     expect(await findLinkedUser(t.db, "20")).toBeNull();
     expect((await listNotifications(t.as("director"))).length).toBeGreaterThan(0);
   });
@@ -308,13 +331,16 @@ describe("Telegram", () => {
 
 describe("bot buyruqlari", () => {
   let updateId = 0;
-  function startBot() {
+  function startBot(model: Model | null = null) {
     const replies: string[] = [];
+    const keyboards: string[] = [];
     const bot = createBot({
       token: "1:test",
       db: t.db,
       timeZone: TZ,
       appUrl: APP_URL,
+      model,
+      onBackground: (work) => work,
       botInfo: {
         id: 1,
         is_bot: true,
@@ -323,7 +349,10 @@ describe("bot buyruqlari", () => {
       } as Parameters<typeof createBot>[0]["botInfo"],
     });
     bot.api.config.use(async (_previous, method, payload) => {
-      if (method === "sendMessage") replies.push((payload as { text: string }).text);
+      const { text, caption, reply_markup } = payload as Record<string, unknown>;
+      if (method === "sendMessage") replies.push(String(text));
+      if (method === "sendPhoto") replies.push(`[rasm] ${caption}`);
+      if (reply_markup) keyboards.push(JSON.stringify(reply_markup));
       return { ok: true, result: true } as never;
     });
     const say = async (chatId: number, text: string, type: "private" | "group" = "private") => {
@@ -344,7 +373,7 @@ describe("bot buyruqlari", () => {
       } as never);
       return replies.join("\n");
     };
-    return { bot, say };
+    return { bot, say, keyboards };
   }
 
   it("ulanmagan odamga va guruhga ma'lumot bermaydi", async () => {
@@ -373,6 +402,44 @@ describe("bot buyruqlari", () => {
     expect(await say(30, "/vazifalar")).toContain("ulanmagan");
   });
 
+  it("tugma bilan hisobot beradi, ruxsati yöqqa tugma ham, hisobot ham chiqmaydi", async () => {
+    const { say, keyboards } = startBot();
+    await say(40, `/start ${await createLinkCode(t.as("director"), "uz")}`);
+    expect(keyboards.at(-1)).toContain("Hisobot");
+    expect(await say(40, "📊 Hisobot")).toMatch(/^\[rasm\] .*hisobot, /);
+    expect(await say(40, "✅ Vazifalar")).not.toContain("Pastdagi tugmalardan");
+
+    await say(41, `/start ${await createLinkCode(t.as("warehouse"), "uz")}`);
+    expect(keyboards.at(-1)).not.toContain("Hisobot");
+    expect(await say(41, "/hisobot")).not.toContain("[rasm]");
+  });
+
+  it("oddiy matnga AI javob beradi va suhbatni eslaydi, boshqa xodimga körsatmaydi", async () => {
+    const model = chats([], "**Z-0001** kechikmoqda");
+    const { say } = startBot(model);
+    const sent = () => JSON.stringify(model.doGenerateCalls.at(-1)?.prompt);
+    await say(50, `/start ${await createLinkCode(t.as("director"), "uz")}`);
+    expect(await say(50, "Nima kechikmoqda?")).toBe("Z-0001 kechikmoqda");
+    await say(50, "Nega?");
+    expect(sent()).toContain("Nima kechikmoqda?");
+
+    await say(50, `/start ${await createLinkCode(t.as("warehouse"), "uz")}`);
+    await say(50, "Qoldiq qancha?");
+    expect(sent()).not.toContain("Nima kechikmoqda?");
+    expect(await say(50, "a".repeat(1001))).toContain("juda uzun");
+  });
+
+  it("AI ishlamasa tushunarli javob beradi, ulanmagan odam savol bera olmaydi", async () => {
+    const quiet = vi.spyOn(console, "error").mockImplementation(() => {});
+    const model = refuses(429);
+    const { say } = startBot(model);
+    expect(await say(901, "Nima kechikmoqda?")).toContain("ulanmagan");
+    expect(model.doGenerateCalls).toHaveLength(0);
+    await say(51, `/start ${await createLinkCode(t.as("finance"), "uz")}`);
+    expect(await say(51, "Nima kechikmoqda?")).toBe(uz.errors.aiBusy);
+    quiet.mockRestore();
+  });
+
   it("bloklangan xodimga javob bermaydi", async () => {
     const { say } = startBot();
     await say(31, `/start ${await createLinkCode(t.as("engineer"), "uz")}`);
@@ -399,7 +466,7 @@ describe("bot buyruqlari", () => {
           {},
         );
       });
-      expect(await messageSender(bot)("1", "salom")).toBe(expected);
+      expect(await messageSender(bot)("1", { text: "salom" })).toBe(expected);
     }
     quiet.mockRestore();
   });

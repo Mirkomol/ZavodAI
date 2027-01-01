@@ -15,7 +15,7 @@ Zayavkalar Excelda qölda yozilib, bölimdan bölimga alohida fayllarda yuradi. 
 - **Yetkazish nazorati.** Yashil, sariq va qizil muddatlar, import bosqichlari, qisman qabul.
 - **Rahbar paneli.** Nima qayerda tiqilgan, qaysi buyurtma xavfda, qaysi yetkazib beruvchi kechiktiradi.
 - **Excel.** Faylni olib, özgartirib qaytarish mumkin. Ikki tomonda özgargan qiymatni odam tanlaydi.
-- **Telegram bot.** Eslatmalar va Excel fayllarni qabul qilish.
+- **Telegram bot.** Dashboard rasmi bilan kunlik hisobot, eslatmalar, AI bilan savol-javob va Excel fayllarni qabul qilish.
 - **AI analitik.** Kunlik va haftalik hisobot, izoh va savol-javob. Raqamlarni kod hisoblaydi, AI tushuntiradi.
 - Yetti rol, audit jurnali, özbek va rus tillari, telefonda ham ishlaydi.
 

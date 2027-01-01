@@ -426,8 +426,8 @@
   "bot": {
     "notLinked": "Bu chat hech kimga ulanmagan. Saytda Xabarlar sahifasini ochib, «Telegramga ulash» tugmasini bosing.",
     "badCode": "Havola eskirgan yoki ishlatilgan. Saytdan yangisini oling.",
-    "welcome": "Salom, {name}! Endi muhim xabarlar shu yerga keladi.\n\n/vazifalar: sizdan kutilayotgan qarorlar\n/yuklar: kechikkan va muddati yaqin yuklar\n/til: русский\n/uzish: xabarlarni töxtatish",
-    "help": "Buyruqlar:\n/vazifalar: sizdan kutilayotgan qarorlar\n/yuklar: kechikkan va muddati yaqin yuklar\n/til: русский\n/uzish: xabarlarni töxtatish",
+    "welcome": "Salom, {name}! Endi muhim xabarlar shu yerga keladi.\n\nPastdagi tugmalardan foydalaning yoki savolingizni oddiy matn qilib yozing. Savolga narx, mijoz va shaxsiy ma'lumot yozmang.\n\n/til: русский\n/uzish: xabarlarni töxtatish",
+    "help": "Pastdagi tugmalardan foydalaning yoki buyruq yuboring:\n/hisobot: dashboard rasmi va AI xulosasi\n/vazifalar: sizdan kutilayotgan qarorlar\n/yuklar: kechikkan va muddati yaqin yuklar\n/til: русский\n/uzish: xabarlarni töxtatish\n\nExcel faylni ham shu yerga yuborish mumkin.",
     "tasks": "Sizning qaroringizni kutayotgan zayavkalar: {count}",
     "noTasks": "Sizdan qaror kutayotgan zayavka yöq.",
     "deliveries": "Kechikkan va muddati yaqin yuklar:",
@@ -439,7 +439,21 @@
     "commandLocale": "Русский",
     "commandUnlink": "Xabarlarni töxtatish",
     "fileReady": "Fayl qabul qilindi, hali hech narsa özgarmadi. Farqlarni körib, tasdiqlang:",
-    "fileHelp": "Faqat .xlsx fayl yuboring, 10 MB gacha."
+    "fileHelp": "Faqat .xlsx fayl yuboring, 10 MB gacha.",
+    "report": {
+      "daily": "Kunlik hisobot",
+      "weekly": "Haftalik hisobot"
+    },
+    "buttons": {
+      "report": "📊 Hisobot",
+      "tasks": "✅ Vazifalar",
+      "deliveries": "🚚 Yuklar",
+      "ask": "💬 AI'ga savol"
+    },
+    "commandReport": "Dashboard rasmi va AI xulosasi",
+    "askHint": "Savolingizni shu yerga oddiy matn qilib yozing. Masalan: hozir eng katta xavf nima?\n\nSavol tashqi AI xizmatiga yuboriladi: narx, mijoz va shaxsiy ma'lumot yozmang.",
+    "tooLong": "Savol juda uzun. 1000 belgidan qisqaroq yozing.",
+    "noNote": "AI xulosasi bugun hali yozilmagan. Hozirgi raqamlar rasmda."
   },
   "excel": {
     "title": "Excel bilan ishlash",

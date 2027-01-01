@@ -49,7 +49,13 @@ for (const kind of REPORT_KINDS) {
 }
 
 const bot = TELEGRAM_BOT_TOKEN
-  ? createBot({ token: TELEGRAM_BOT_TOKEN, db, timeZone: APP_TIMEZONE, appUrl: APP_URL })
+  ? createBot({
+      token: TELEGRAM_BOT_TOKEN,
+      db,
+      timeZone: APP_TIMEZONE,
+      appUrl: APP_URL,
+      model: getModel("chat"),
+    })
   : null;
 
 let stopping = false;
@@ -59,7 +65,7 @@ let timer: NodeJS.Timeout | undefined;
 if (bot) {
   const send = messageSender(bot);
   const tick = () => {
-    dispatching = dispatchTelegram(db, send, APP_URL)
+    dispatching = dispatchTelegram(db, send, { appUrl: APP_URL, timeZone: APP_TIMEZONE })
       .catch((error: Error) => console.error("Telegram navbati xatosi:", error.message))
       .finally(() => {
         if (!stopping) timer = setTimeout(tick, DISPATCH_EVERY_MS);

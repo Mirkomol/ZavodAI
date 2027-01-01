@@ -10,6 +10,7 @@ import type { Locale } from "@/i18n/locales";
 import { todayIn } from "@/lib/dates";
 import { AppError } from "@/lib/errors";
 import type { Ctx } from "@/modules/identity/context";
+import { houseSpelling } from "./domain/grounding";
 import { questionLocale } from "./domain/language";
 import { BASE_RULES, chargeUsage, glossary } from "./notes";
 import { aiErrorCode, type Model } from "./provider";
@@ -39,11 +40,10 @@ interface ChatOptions {
   signal?: AbortSignal;
 }
 
-export async function answerChat(
-  ctx: Ctx,
-  raw: unknown,
-  { model, locale, timeZone, signal }: ChatOptions,
-): Promise<Response> {
+export type ChatMessage = z.infer<typeof chatInput>["messages"][number];
+
+/** Sayt va Telegram uchun bitta yöl: bir xil ruxsat, limit va qoidalar. */
+async function prepare(ctx: Ctx, raw: unknown, { model, locale, timeZone, signal }: ChatOptions) {
   const { messages } = chatInput.parse(raw);
   if (!model) throw new AppError("aiOff");
   await chargeUsage(ctx);
@@ -61,6 +61,7 @@ export async function answerChat(
 - You can only read. If asked to change something, say which page of the system does it.
 - You do not have prices, customers or contact details. Say that if asked.
 - If asked why, or what to do, open the order, requisition or delivery in question and name the exact item, supplier or department that causes it.
+- Give a reason only if the data states it. Otherwise say that the reason is not recorded in the system and who to ask. Never guess, not even in brackets.
 - Answer only questions about this factory's supply.
 - Write dates as DD.MM.YYYY. Call records what the glossary calls them.
 - Keep it short. Use "- " for lists. No tables and no headings.
@@ -69,10 +70,36 @@ Write the whole answer in ${language === "uz" ? "Uzbek (Latin script)" : "Russia
     tools: chatTools(ctx, timeZone),
   });
   const timeout = AbortSignal.timeout(TIMEOUT_MS);
-  const result = await agent.stream({
-    messages: messages.map(({ role, text }): ModelMessage => ({ role, content: text })),
-    abortSignal: signal ? AbortSignal.any([signal, timeout]) : timeout,
-  });
+  return {
+    agent,
+    call: {
+      messages: messages.map(({ role, text }): ModelMessage => ({ role, content: text })),
+      abortSignal: signal ? AbortSignal.any([signal, timeout]) : timeout,
+    },
+  };
+}
+
+/** Telegram uchun: javob bölaklab emas, tayyor matn bölib keladi. */
+export async function answerText(
+  ctx: Ctx,
+  messages: ChatMessage[],
+  options: ChatOptions,
+): Promise<string> {
+  const { agent, call } = await prepare(ctx, { messages }, options);
+  let text = "";
+  try {
+    ({ text } = await agent.generate(call));
+  } catch (error) {
+    console.error("AI javob bermadi:", error instanceof Error ? error.name : "nomalum xato");
+    throw new AppError(aiErrorCode(error));
+  }
+  if (!text.trim()) throw new AppError("aiUnavailable");
+  return houseSpelling(text.trim());
+}
+
+export async function answerChat(ctx: Ctx, raw: unknown, options: ChatOptions): Promise<Response> {
+  const { agent, call } = await prepare(ctx, raw, options);
+  const result = await agent.stream(call);
   return createUIMessageStreamResponse({
     stream: toUIMessageStream({
       stream: result.stream,

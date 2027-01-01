@@ -46,7 +46,14 @@ AI analitik bosh sahifaning eng tepasida turadi: bugungi xulosa, avval nima qili
 
 ## Telegram
 
-**Xabarlar** sahifasida botga ulanish havolasini oling va botda "Start" ni bosing. Shundan keyin navbat sizga kelganda, yuk kechikkanda va hisobot tayyor bölganda xabar keladi.
+**Xabarlar** sahifasida botga ulanish havolasini oling va botda "Start" ni bosing. Shundan keyin navbat sizga kelganda va yuk kechikkanda xabar keladi.
+
+- **Rahbarga** ish kunlari 8:00 da hisobot keladi: dashboard rasmi va ostida AI xulosasi.
+- **📊 Hisobot** tugmasi shu rasmni istalgan payt, hozirgi raqamlar bilan beradi. Tugma tahlil ruxsati borlarga chiqadi.
+- **✅ Vazifalar** sizdan kutilayotgan qarorlar, **🚚 Yuklar** kechikkan va muddati yaqin yuklar.
+- **Savol** oddiy matn qilib yoziladi, AI shu yerning özida javob beradi.
+
+Xabarlar Telegram serverlaridan ötadi. Shuning uchun botga narx va mijoz nomi chiqarilmaydi.
 
 ## Administrator uchun
 

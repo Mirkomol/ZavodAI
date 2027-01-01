@@ -34,6 +34,24 @@ export const refuses = (statusCode: number) =>
 export function chats(calls: { tool: string; input?: unknown }[], text = "Tayyor") {
   let step = 0;
   return new MockLanguageModelV4({
+    doGenerate: async () => {
+      const call = calls[step++];
+      return {
+        content: [
+          call
+            ? {
+                type: "tool-call" as const,
+                toolCallId: `call-${step}`,
+                toolName: call.tool,
+                input: JSON.stringify(call.input ?? {}),
+              }
+            : { type: "text" as const, text },
+        ],
+        finishReason: finish(call ? "tool-calls" : "stop"),
+        usage,
+        warnings: [],
+      };
+    },
     doStream: async () => {
       const call = calls[step++];
       return {
