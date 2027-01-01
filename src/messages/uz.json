@@ -1,0 +1,70 @@
+{
+  "app": { "name": "ZavodAI", "tagline": "Ta'minot nazorati" },
+  "nav": {
+    "label": "Asosiy menyu",
+    "home": "Bosh sahifa",
+    "users": "Xodimlar",
+    "audit": "Özgarishlar jurnali",
+    "signOut": "Chiqish"
+  },
+  "login": {
+    "title": "Tizimga kirish",
+    "email": "Email",
+    "password": "Parol",
+    "submit": "Kirish",
+    "invalid": "Email yoki parol notöğri. Qayta tekshirib köring.",
+    "disabled": "Hisobingiz öchirilgan. Administratorga murojaat qiling.",
+    "tooMany": "Urinishlar köpayib ketdi. Bir daqiqadan keyin qayta urinib köring.",
+    "failed": "Serverga ulanib bölmadi. Birozdan keyin qayta urinib köring."
+  },
+  "home": {
+    "greeting": "Salom, {name}",
+    "role": "Sizning vazifangiz: {role}"
+  },
+  "roles": {
+    "admin": "Administrator",
+    "director": "Rahbar",
+    "planner": "Planchi",
+    "engineer": "Konstruktor",
+    "procurement": "Snabjeniye",
+    "finance": "Finans",
+    "warehouse": "Sklad"
+  },
+  "users": {
+    "title": "Xodimlar",
+    "add": "Xodim qöshish",
+    "name": "Ism",
+    "email": "Email",
+    "password": "Vaqtinchalik parol",
+    "passwordHint": "Kamida 10 belgi",
+    "role": "Vazifa",
+    "status": "Holat",
+    "active": "Faol",
+    "inactive": "Öchirilgan",
+    "save": "Saqlash",
+    "saved": "Saqlandi",
+    "added": "Xodim qöshildi",
+    "you": "siz"
+  },
+  "audit": {
+    "title": "Özgarishlar jurnali",
+    "when": "Vaqt",
+    "who": "Kim",
+    "action": "Amal",
+    "object": "Obyekt",
+    "details": "Tafsilot",
+    "empty": "Hali özgarish yöq. Xodimlar ishni boshlagach, har bir amal shu yerda körinadi."
+  },
+  "errors": {
+    "forbidden": "Bu amal uchun ruxsatingiz yöq.",
+    "notFound": "Yozuv topilmadi. U öchirilgan bölishi mumkin.",
+    "conflict": "Yozuvni boshqa xodim özgartirgan. Sahifani yangilab, qayta urinib köring.",
+    "invalidInput": "Ma'lumot notöğri kiritilgan. Maydonlarni tekshiring.",
+    "invalidTransition": "Zayavka bu bosqichda emas. Sahifani yangilang.",
+    "reasonRequired": "Qaytarish sababini yozing.",
+    "emptyRequisition": "Zayavkada kamida bitta detal bölishi kerak.",
+    "duplicateCode": "Bunday kod yoki email allaqachon bor.",
+    "insufficientStock": "Skladda yetarli qoldiq yöq.",
+    "unexpected": "Kutilmagan xato. Qayta urinib köring."
+  }
+}

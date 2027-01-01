@@ -1,0 +1,45 @@
+# Faqat baza:     docker compose up -d db
+# Butun tizim:    docker compose --profile app up -d --build
+x-app-env: &app-env
+  DATABASE_URL: postgres://zavod:zavod@db:5432/zavod
+  APP_URL: ${APP_URL:-http://localhost:3100}
+  AUTH_SECRET: ${AUTH_SECRET:-}
+  APP_TIMEZONE: ${APP_TIMEZONE:-Asia/Tashkent}
+
+services:
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: zavod
+      POSTGRES_PASSWORD: zavod
+      POSTGRES_DB: zavod
+    ports:
+      # Faqat shu kompyuterdan ulanadi
+      - "127.0.0.1:5440:5432"
+    volumes:
+      - db:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U zavod"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+  migrate:
+    profiles: [app]
+    build: { context: ., target: tools }
+    command: ["pnpm", "exec", "tsx", "scripts/migrate.ts"]
+    environment: *app-env
+    depends_on:
+      db: { condition: service_healthy }
+
+  web:
+    profiles: [app]
+    build: { context: ., target: web }
+    environment: *app-env
+    ports:
+      - "127.0.0.1:3100:3100"
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+
+volumes:
+  db:

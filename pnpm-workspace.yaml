@@ -1,0 +1,9 @@
+# Bu paketlar tayyor binar bilan keladi, örnatish skripti kerak emas.
+# Skriptlarni yopiq saqlash ta'minot zanjiri hujumidan himoya qiladi.
+allowBuilds:
+  "@parcel/watcher": false
+  "@swc/core": false
+  cpu-features: false
+  esbuild: false
+  protobufjs: false
+  ssh2: false

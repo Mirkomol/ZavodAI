@@ -1,0 +1,26 @@
+node_modules/
+.next/
+dist/
+coverage/
+test-results/
+playwright-report/
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
+
+# Maxfiy sozlamalar
+.env
+.env.*
+!.env.example
+
+# Haqiqiy zavod fayllari hech qachon repoga chiqmaydi
+*.xlsx
+*.xls
+*.xlsm
+data/
+storage/
+.claude/
+
+# Next.js dev rejimida özi yaratadi
+AGENTS.md
+CLAUDE.md
