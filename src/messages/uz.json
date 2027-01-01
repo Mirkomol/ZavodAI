@@ -27,7 +27,7 @@
     "submit": "Kirish",
     "invalid": "Email yoki parol notöğri. Qayta tekshirib köring.",
     "disabled": "Hisobingiz öchirilgan. Administratorga murojaat qiling.",
-    "tooMany": "Urinishlar köpayib ketdi. Bir daqiqadan keyin qayta urinib köring.",
+    "tooMany": "Urinishlar köpayib ketdi. 15 daqiqadan keyin qayta urinib köring yoki administratorga murojaat qiling.",
     "failed": "Serverga ulanib bölmadi. Birozdan keyin qayta urinib köring."
   },
   "home": {
@@ -59,7 +59,8 @@
     "save": "Saqlash",
     "saved": "Saqlandi",
     "added": "Xodim qöshildi",
-    "you": "siz"
+    "you": "siz",
+    "newPassword": "Yangi parol"
   },
   "audit": {
     "title": "Özgarishlar jurnali",
@@ -550,6 +551,23 @@
       "late": "Kechikadi: {date} da keladi, buyurtma muddati {dueDate}"
     }
   },
+  "account": {
+    "title": "Mening hisobim",
+    "change": "Parolni almashtirish",
+    "current": "Hozirgi parol",
+    "next": "Yangi parol",
+    "hint": "Kamida 10 belgi. Almashtirgach, qayta kirasiz."
+  },
+  "failure": {
+    "notFound": "Sahifa topilmadi",
+    "notFoundHint": "Manzil notöğri yoki yozuv öchirilgan.",
+    "forbidden": "Bu sahifa sizga ochiq emas",
+    "forbiddenHint": "Kerak bölsa, administratordan ruxsat sörang.",
+    "unexpected": "Sahifa ochilmadi",
+    "unexpectedHint": "Bu vaqtinchalik xato bölishi mumkin. Qayta urinib köring.",
+    "retry": "Qayta urinish",
+    "home": "Bosh sahifaga"
+  },
   "errors": {
     "forbidden": "Bu amal uchun ruxsatingiz yöq.",
     "notFound": "Yozuv topilmadi. U öchirilgan bölishi mumkin.",
@@ -577,6 +595,7 @@
     "aiOff": "AI hali ulanmagan: .env faylida AI_API_KEY yöq.",
     "aiBusy": "AI'ning tekin limiti hozircha tugadi. Birozdan keyin yana urinib köring.",
     "aiUnavailable": "AI javob bermadi. Birozdan keyin yana urinib köring. Raqamlar va tekshiruvlar ishlayapti.",
-    "aiLimit": "Bir soatda 30 tadan köp sörov yuborib bölmaydi. Keyinroq urinib köring."
+    "aiLimit": "Bir soatda 30 tadan köp sörov yuborib bölmaydi. Keyinroq urinib köring.",
+    "wrongPassword": "Hozirgi parol notöğri."
   }
 }

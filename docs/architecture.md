@@ -39,6 +39,14 @@ AI tayyor raqamni tushuntiradi, özi hech narsa hisoblamaydi va yozmaydi.
 
 Modelga ketadigan maydonlar `ai/facts.ts`, `ai/tools.ts` va `ai/notes.ts` da nomma-nom yozilgan. Himoya tafsilotlari: [ADR 0004](adr/0004-ai-boundaries.md).
 
+## Xavfsizlik
+
+- Ruxsat servisda tekshiriladi, sahifada emas: yashirilgan tugma himoya hisoblanmaydi. Rol va faollik har sörovda bazadan öqiladi.
+- Kirishga ikki cheklov bor: IP böyicha (Better Auth) va hisob böyicha (`login-throttle.ts`), chunki IP sarlavhasini soxtalashtirish mumkin. Hisob cheklovi web jarayoni xotirasida turadi: bir nechta nusxa ishga tushirilsa, umumiy saqlagichga köchirish kerak.
+- Audit jurnalini baza triggeri himoya qiladi: yozuvni ilova nomidan ham özgartirib yoki öchirib bölmaydi.
+- Yuklangan chizma har doim yuklab olinadigan fayl sifatida beriladi, Excel ochilgandagi hajmi cheklanadi.
+- `Content-Security-Policy` begona skript, rasm va sörovlarni töxtatadi.
+
 ## Qarorlar
 
 - [0001: Modulli monolit](adr/0001-modular-monolith.md)

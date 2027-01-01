@@ -213,14 +213,14 @@ export default async function RequisitionPage({ params }: { params: Promise<{ id
             <Empty>{t("requisitions.noLines")}</Empty>
           ) : edit.quantity ? (
             <ActionForm
-              key={requisition.version}
               action={saveLinesAction}
               submitLabel={t("requisitions.saveLines")}
               successLabel={t("common.saved")}
               variant="secondary"
             >
               <Target requisition={requisition} />
-              {table}
+              {/* Versiya özgarsa maydonlar yangilanadi, "Saqlandi" yozuvi esa qoladi. */}
+              <div key={requisition.version}>{table}</div>
             </ActionForm>
           ) : (
             table

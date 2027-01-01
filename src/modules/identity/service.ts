@@ -1,5 +1,5 @@
-import { hashPassword } from "better-auth/crypto";
-import { asc, eq } from "drizzle-orm";
+import { hashPassword, verifyPassword } from "better-auth/crypto";
+import { and, asc, eq } from "drizzle-orm";
 import { z } from "zod";
 import { AppError } from "@/lib/errors";
 import { isUniqueViolation } from "@/lib/pg-errors";
@@ -8,10 +8,12 @@ import { type Ctx, requirePermission } from "./context";
 import { ROLES } from "./roles";
 import { accounts, sessions, users } from "./schema";
 
+const passwordInput = z.string().min(10).max(128);
+
 export const createUserInput = z.object({
   name: z.string().trim().min(2).max(120),
   email: z.email().trim().toLowerCase(),
-  password: z.string().min(10).max(128),
+  password: passwordInput,
   role: z.enum(ROLES),
 });
 
@@ -67,10 +69,49 @@ export async function createUser(ctx: Ctx, raw: z.input<typeof createUserInput>)
   }
 }
 
+const credentialOf = (userId: string) =>
+  and(eq(accounts.userId, userId), eq(accounts.providerId, "credential"));
+
+async function setPassword(db: Ctx["db"], userId: string, password: string): Promise<void> {
+  await db
+    .update(accounts)
+    .set({ password: await hashPassword(password) })
+    .where(credentialOf(userId));
+}
+
+export const changePasswordInput = z.object({ current: z.string(), next: passwordInput });
+
+/** Xodim öz parolini almashtiradi. Hamma qurilmada qayta kirish söraladi. */
+export async function changePassword(
+  ctx: Ctx,
+  raw: z.input<typeof changePasswordInput>,
+): Promise<void> {
+  const input = changePasswordInput.parse(raw);
+  const userId = ctx.actor.id;
+  await ctx.db.transaction(async (tx) => {
+    const [account] = await tx
+      .select({ hash: accounts.password })
+      .from(accounts)
+      .where(credentialOf(userId))
+      .for("update");
+    const matches =
+      account?.hash && (await verifyPassword({ hash: account.hash, password: input.current }));
+    if (!matches) throw new AppError("wrongPassword");
+    await setPassword(tx, userId, input.next);
+    await tx.delete(sessions).where(eq(sessions.userId, userId));
+    await recordAudit(
+      { ...ctx, db: tx },
+      { action: "user.passwordChanged", entity: "user", entityId: userId },
+    );
+  });
+}
+
 export const updateUserInput = z.object({
   id: z.string().min(1),
   role: z.enum(ROLES),
   active: z.boolean(),
+  /** Xodim parolini unutganda. Bösh bölsa eskisi qoladi. */
+  password: passwordInput.optional(),
 });
 
 export async function updateUser(ctx: Ctx, raw: z.input<typeof updateUserInput>) {
@@ -86,14 +127,21 @@ export async function updateUser(ctx: Ctx, raw: z.input<typeof updateUserInput>)
       .where(eq(users.id, input.id))
       .returning({ id: users.id });
     if (!updated) throw new AppError("notFound");
-    if (!input.active) await tx.delete(sessions).where(eq(sessions.userId, input.id));
+    if (input.password) await setPassword(tx, input.id, input.password);
+    if (!input.active || input.password) {
+      await tx.delete(sessions).where(eq(sessions.userId, input.id));
+    }
     await recordAudit(
       { ...ctx, db: tx },
       {
         action: "user.updated",
         entity: "user",
         entityId: input.id,
-        details: { role: input.role, active: input.active },
+        details: {
+          role: input.role,
+          active: input.active,
+          ...(input.password ? { passwordReset: true } : {}),
+        },
       },
     );
   });

@@ -39,7 +39,7 @@ export function ActionForm({
   return (
     <form
       ref={formRef}
-      className={cn("grid gap-4", className)}
+      className={cn("grid grid-cols-1 gap-4", className)}
       // `action` prop React'da formani avtomatik tozalaydi; xatoda kiritilgan matn yöqolmasligi kerak.
       onSubmit={(event) => {
         event.preventDefault();

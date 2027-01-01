@@ -68,6 +68,15 @@ export default async function UsersPage() {
                       <option value="true">{t("active")}</option>
                       <option value="false">{t("inactive")}</option>
                     </Select>
+                    <Input
+                      name="password"
+                      type="password"
+                      minLength={MIN_PASSWORD_LENGTH}
+                      autoComplete="new-password"
+                      placeholder={t("newPassword")}
+                      aria-label={`${t("newPassword")}: ${user.name}`}
+                      className="w-40"
+                    />
                   </ActionForm>
                 )}
               </Td>

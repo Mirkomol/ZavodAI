@@ -20,6 +20,7 @@ export async function updateUserAction(_: ActionState, form: FormData): Promise<
         id: form.get("id"),
         role: form.get("role"),
         active: form.get("active") === "true",
+        password: form.get("password") || undefined,
       }),
     ),
   );

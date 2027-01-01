@@ -2,21 +2,28 @@
 
 Zavod ta'minotini boshidan oxirigacha nazorat qiladigan ochiq kodli tizim. Birinchi sohasi lift ishlab chiqarish, lekin tuzilishi boshqa zavodlarga ham mos.
 
-> Loyiha qurilmoqda. Tayyor qismlar quyida belgilangan.
+![Rahbar paneli: zayavkalar qaysi bölimda, yöldagi yuklar va e'tibor talab ishlar](docs/images/dashboard.png)
 
 ## Nima uchun
 
 Zayavkalar Excelda qölda yozilib, bölimdan bölimga alohida fayllarda yuradi. Detal unutiladi, miqdor adashadi, yöldagi yuk körinmaydi. ZavodAI butun yölni bitta bazada körsatadi: planchi, rahbar, konstruktor, snabjeniye, finans, yetkazish, sklad.
 
-## Holat
+## Nima qila oladi
 
-- [x] Kirish, rollar, audit jurnali, özbek va rus tillari
-- [x] Katalog, BOM, buyurtmalar va sklad
-- [x] Zayavka va tasdiqlash yöli
-- [x] Xarid va yetkazish nazorati (yashil, sariq, qizil)
-- [x] Rahbar paneli, xabarlar, Telegram bot
-- [x] Excel bilan ikki tomonlama ishlash
-- [x] AI analitik: zayavka tekshiruvi, kunlik va haftalik hisobot, chat
+- **Zayavka yöli.** Buyurtma yoki minimal qoldiqdan zayavka özi tuziladi, har bölim öz navbatida tasdiqlaydi yoki sabab bilan qaytaradi.
+- **Xato tekshiruvi.** Unutilgan, kam, ortiqcha, takror va kechikadigan detallar tölovdan oldin aytiladi.
+- **Yetkazish nazorati.** Yashil, sariq va qizil muddatlar, import bosqichlari, qisman qabul.
+- **Rahbar paneli.** Nima qayerda tiqilgan, qaysi buyurtma xavfda, qaysi yetkazib beruvchi kechiktiradi.
+- **Excel.** Faylni olib, özgartirib qaytarish mumkin. Ikki tomonda özgargan qiymatni odam tanlaydi.
+- **Telegram bot.** Eslatmalar va Excel fayllarni qabul qilish.
+- **AI analitik.** Kunlik va haftalik hisobot, izoh va savol-javob. Raqamlarni kod hisoblaydi, AI tushuntiradi.
+- Yetti rol, audit jurnali, özbek va rus tillari, telefonda ham ishlaydi.
+
+| Yetkazish nazorati                               | Zayavka                                          |
+| ------------------------------------------------ | ------------------------------------------------ |
+| ![Yetkazish röyxati](docs/images/deliveries.png) | ![Zayavka sahifasi](docs/images/requisition.png) |
+
+Foydalanish: [docs/qollanma.md](docs/qollanma.md)
 
 ## Ishga tushirish
 
@@ -46,10 +53,18 @@ AI'siz ham hamma hisob, ranglar va zayavka tekshiruvi ishlaydi. Izoh va chat uch
 | `AI_MODELS`   | Modellar, eng yaxshisi birinchi. Limiti tugasa keyingisiga ötiladi              |
 | `AI_BASE_URL` | Gemini örniga OpenAI-mos xizmat: OpenRouter, Groq yoki ichki Ollama             |
 
+### Haqiqiy ish uchun
+
+`pnpm db:seed` örniga bösh bazada `pnpm admin:create` ni ishga tushiring: u birinchi administratorni ochadi, qolgan xodimlarni administrator saytda qöshadi. Detallarni Excel fayldan yuklash mumkin.
+
+- Boshqa kompyuterlardan kirilsa, `APP_URL` ga töliq manzilni yozing va HTTPS qöying (masalan Caddy yoki Nginx orqali): shifrlanmagan tarmoqda parol ochiq uzatiladi.
+- Zaxira nusxa: `docker compose exec -T db pg_dump -U zavod -Fc zavod > zavod.dump`. Chizmalar `STORAGE_DIR` papkasida (Dockerda `files` hajmida), uni ham nusxalang.
+
 ## Tekshirish
 
 ```bash
 pnpm check                # lint, tiplar va testlar parallel; Docker ishlab turishi kerak
+pnpm check:e2e            # yiğish va brauzer testlari, öz vaqtinchalik bazasida
 ```
 
 ## Tuzilishi

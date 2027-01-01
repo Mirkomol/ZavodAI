@@ -59,8 +59,10 @@
     "test:unit": "vitest run --project unit",
     "test:integration": "vitest run --project integration",
     "test:e2e": "playwright test",
+    "check:e2e": "next build && playwright test",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "tsx --env-file=.env scripts/migrate.ts",
+    "admin:create": "tsx --env-file-if-exists=.env scripts/create-admin.ts",
     "db:seed": "tsx --env-file=.env scripts/seed.ts",
     "check": "scripts/check.sh"
   }

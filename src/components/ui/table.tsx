@@ -2,8 +2,9 @@ import type { ComponentProps } from "react";
 import { cn } from "@/lib/cn";
 
 export function Table({ className, ...props }: ComponentProps<"table">) {
+  // `relative`: ichidagi sr-only yozuvlar sahifani yon tomonga kengaytirib yubormasin.
   return (
-    <div className="overflow-x-auto rounded border border-steel-200 bg-sheet">
+    <div className="relative overflow-x-auto rounded border border-steel-200 bg-sheet">
       <table className={cn("w-full border-collapse text-sm", className)} {...props} />
     </div>
   );
