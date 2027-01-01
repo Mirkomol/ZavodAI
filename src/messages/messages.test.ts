@@ -11,7 +11,7 @@ function flatten(value: object, prefix = ""): [string, string][] {
   );
 }
 
-const placeholders = (text: string) => [...text.matchAll(/\{(\w+)/g)].map((m) => m[1]).sort();
+const placeholders = (text: string) => [...text.matchAll(/\{(\w+)\s*[,}]/g)].map((m) => m[1]).sort();
 
 describe("tarjimalar", () => {
   const uzEntries = new Map(flatten(uz));

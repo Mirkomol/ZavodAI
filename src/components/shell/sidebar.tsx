@@ -1,4 +1,13 @@
-import { ClipboardList, House, type LucideIcon, Users } from "lucide-react";
+import {
+  Boxes,
+  ClipboardList,
+  Factory,
+  House,
+  type LucideIcon,
+  Network,
+  Users,
+  Warehouse,
+} from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import type { Actor } from "@/modules/identity/context";
 import { can, type Permission } from "@/modules/identity/roles";
@@ -8,13 +17,17 @@ import { SignOut } from "./sign-out";
 
 interface NavItem {
   href: string;
-  key: "home" | "users" | "audit";
+  key: "home" | "orders" | "items" | "products" | "suppliers" | "users" | "audit";
   icon: LucideIcon;
   permission?: Permission;
 }
 
 const ITEMS: NavItem[] = [
   { href: "/", key: "home", icon: House },
+  { href: "/orders", key: "orders", icon: Factory, permission: "catalog.view" },
+  { href: "/items", key: "items", icon: Warehouse, permission: "catalog.view" },
+  { href: "/products", key: "products", icon: Network, permission: "catalog.view" },
+  { href: "/suppliers", key: "suppliers", icon: Boxes, permission: "suppliers.view" },
   { href: "/users", key: "users", icon: Users, permission: "users.manage" },
   { href: "/audit", key: "audit", icon: ClipboardList, permission: "audit.view" },
 ];

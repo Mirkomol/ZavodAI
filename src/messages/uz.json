@@ -1,11 +1,18 @@
 {
-  "app": { "name": "ZavodAI", "tagline": "Ta'minot nazorati" },
+  "app": {
+    "name": "ZavodAI",
+    "tagline": "Ta'minot nazorati"
+  },
   "nav": {
     "label": "Asosiy menyu",
     "home": "Bosh sahifa",
     "users": "Xodimlar",
     "audit": "Özgarishlar jurnali",
-    "signOut": "Chiqish"
+    "signOut": "Chiqish",
+    "items": "Detallar va sklad",
+    "products": "Mahsulotlar (BOM)",
+    "orders": "Buyurtmalar",
+    "suppliers": "Yetkazib beruvchilar"
   },
   "login": {
     "title": "Tizimga kirish",
@@ -55,6 +62,124 @@
     "details": "Tafsilot",
     "empty": "Hali özgarish yöq. Xodimlar ishni boshlagach, har bir amal shu yerda körinadi."
   },
+  "units": {
+    "pcs": "dona",
+    "m": "m",
+    "kg": "kg",
+    "set": "komplekt",
+    "l": "l"
+  },
+  "common": {
+    "save": "Saqlash",
+    "saved": "Saqlandi",
+    "added": "Qöshildi",
+    "search": "Qidirish",
+    "open": "Ochish",
+    "yes": "Ha",
+    "no": "Yöq",
+    "notSet": "Tanlanmagan"
+  },
+  "stock": {
+    "ok": "Yetarli",
+    "low": "Kam qoldi",
+    "short": "Yetmayapti",
+    "onHand": "Skladda",
+    "reserved": "Band",
+    "incoming": "Yölda",
+    "free": "Erkin",
+    "min": "Minimal",
+    "status": "Holat",
+    "movements": "Kirim va chiqimlar",
+    "noMovements": "Bu detal böyicha hali harakat yöq.",
+    "receipt": "Kirim",
+    "issue": "Chiqim",
+    "adjustment": "Inventarizatsiya",
+    "change": "Özgarish",
+    "note": "Izoh",
+    "count": "Inventarizatsiya kiritish",
+    "counted": "Sanalgan miqdor",
+    "countNote": "Sabab",
+    "countSubmit": "Qoldiqni yangilash"
+  },
+  "items": {
+    "title": "Detallar va sklad",
+    "code": "Kod",
+    "name": "Nomi",
+    "category": "Bölim",
+    "unit": "Birlik",
+    "minStock": "Minimal qoldiq",
+    "needsDrawing": "Konstruktor chizmasi kerak",
+    "supplier": "Asosiy yetkazib beruvchi",
+    "sapCode": "SAP kodi",
+    "add": "Detal qöshish",
+    "edit": "Detal ma'lumotlari",
+    "searchHint": "Kod, nom yoki bölim",
+    "onlyProblems": "Faqat kam qolganlar",
+    "empty": "Hech narsa topilmadi. Qidiruv sözini qisqartirib köring yoki yangi detal qöshing."
+  },
+  "products": {
+    "title": "Mahsulotlar (BOM)",
+    "add": "Mahsulot qöshish",
+    "code": "Kod",
+    "name": "Nomi",
+    "lines": "{count, plural, other {# xil detal}}",
+    "bom": "Bitta mahsulotga kerakli detallar",
+    "setLine": "Detalni qöshish yoki miqdorini özgartirish",
+    "item": "Detal",
+    "quantity": "Miqdor",
+    "setSubmit": "BOMga yozish",
+    "remove": "Olib tashlash",
+    "emptyBom": "Röyxat bösh. Quyida birinchi detalni qöshing.",
+    "empty": "Hali mahsulot yöq."
+  },
+  "orders": {
+    "title": "Buyurtmalar",
+    "add": "Buyurtma ochish",
+    "number": "Raqam",
+    "product": "Mahsulot",
+    "quantity": "Soni",
+    "customer": "Buyurtmachi",
+    "dueDate": "Topshirish sanasi",
+    "status": "Holat",
+    "open": "Ishda",
+    "completed": "Yakunlangan",
+    "cancelled": "Bekor qilingan",
+    "progress": "Berilgan detallar",
+    "required": "Kerak",
+    "issued": "Berilgan",
+    "toBuy": "Sotib olish kerak",
+    "issue": "Berish",
+    "issueLabel": "Beriladigan miqdor: {item}",
+    "complete": "Yakunlash",
+    "cancel": "Bekor qilish",
+    "shortCount": "{count, plural, =0 {Hamma detal yetarli} other {# xil detal yetmayapti}}",
+    "empty": "Hali buyurtma yöq. Avval mahsulot va uning BOM röyxatini kiriting."
+  },
+  "suppliers": {
+    "title": "Yetkazib beruvchilar",
+    "add": "Yetkazib beruvchi qöshish",
+    "name": "Nomi",
+    "country": "Davlat",
+    "contact": "Aloqa",
+    "leadTime": "Yetkazish muddati",
+    "leadTimeDays": "{days, plural, other {# kun}}",
+    "leadTimeInput": "Yetkazish muddati, kun",
+    "active": "Ishlayapmiz",
+    "inactive": "Töxtatilgan",
+    "stop": "Töxtatish",
+    "resume": "Qayta yoqish",
+    "status": "Holat",
+    "empty": "Hali yetkazib beruvchi yöq."
+  },
+  "countries": {
+    "UZ": "Özbekiston",
+    "CN": "Xitoy",
+    "TR": "Turkiya",
+    "RU": "Rossiya",
+    "KZ": "Qozoğiston",
+    "IT": "Italiya",
+    "DE": "Germaniya"
+  },
   "errors": {
     "forbidden": "Bu amal uchun ruxsatingiz yöq.",
     "notFound": "Yozuv topilmadi. U öchirilgan bölishi mumkin.",
@@ -65,6 +190,7 @@
     "emptyRequisition": "Zayavkada kamida bitta detal bölishi kerak.",
     "duplicateCode": "Bunday kod yoki email allaqachon bor.",
     "insufficientStock": "Skladda yetarli qoldiq yöq.",
-    "unexpected": "Kutilmagan xato. Qayta urinib köring."
+    "unexpected": "Kutilmagan xato. Qayta urinib köring.",
+    "emptyBom": "Bu mahsulotning BOM röyxati bösh. Avval detallarini kiriting."
   }
 }

@@ -11,7 +11,7 @@ Zayavkalar Excelda qölda yozilib, bölimdan bölimga alohida fayllarda yuradi. 
 ## Holat
 
 - [x] Kirish, rollar, audit jurnali, özbek va rus tillari
-- [ ] Katalog, BOM va sklad
+- [x] Katalog, BOM, buyurtmalar va sklad
 - [ ] Zayavka va tasdiqlash yöli
 - [ ] Xarid va yetkazish nazorati
 - [ ] Dashboard, ogohlantirishlar, Telegram bot
@@ -36,9 +36,7 @@ Butun tizim Dockerda: `docker compose --profile app up -d --build`
 ## Tekshirish
 
 ```bash
-pnpm lint
-pnpm typecheck
-pnpm test                 # integration testlar uchun Docker ishlab turishi kerak
+pnpm check                # lint, tiplar va testlar parallel; Docker ishlab turishi kerak
 ```
 
 ## Tuzilishi

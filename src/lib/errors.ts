@@ -7,6 +7,7 @@ export const ERROR_CODES = [
   "invalidTransition",
   "reasonRequired",
   "emptyRequisition",
+  "emptyBom",
   "duplicateCode",
   "insufficientStock",
   "unexpected",

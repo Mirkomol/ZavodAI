@@ -12,7 +12,7 @@ export interface TestDatabase {
 }
 
 /** Test fayliga alohida baza va har rol uchun bittadan xodim beradi. */
-export function useTestDatabase(): TestDatabase {
+export function useTestDatabase({ withUsers = true } = {}): TestDatabase {
   const handle = {} as TestDatabase;
   let close: () => Promise<void>;
 
@@ -27,9 +27,11 @@ export function useTestDatabase(): TestDatabase {
     const url = new URL(adminUrl);
     url.pathname = `/${name}`;
     const { db, pool } = createDatabase(url.toString());
-    await db
-      .insert(users)
-      .values(ROLES.map((role) => ({ id: role, name: role, email: `${role}@zavod.test`, role })));
+    if (withUsers) {
+      await db
+        .insert(users)
+        .values(ROLES.map((role) => ({ id: role, name: role, email: `${role}@zavod.test`, role })));
+    }
     handle.db = db;
     handle.as = (role) => ({ db, actor: { id: role, name: role, role } });
     close = () => pool.end();
