@@ -11,8 +11,9 @@ function flatten(value: object, prefix = ""): [string, string][] {
   );
 }
 
-const placeholders = (text: string) =>
-  [...text.matchAll(/\{(\w+)\s*[,}]/g)].map((m) => m[1]).sort();
+// Köplik tarmoqlari (`=0 {bugun}`, `other {# kun}`) özgaruvchi emas.
+const VARIABLE = /(?<!(?:=\d+|one|few|many|other) )\{(\w+)\s*[,}]/g;
+const placeholders = (text: string) => [...text.matchAll(VARIABLE)].map((m) => m[1]).sort();
 
 describe("tarjimalar", () => {
   const uzEntries = new Map(flatten(uz));

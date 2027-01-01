@@ -11,6 +11,7 @@ import { loadById } from "@/lib/page-params";
 import { can } from "@/modules/identity/roles";
 import { requireCtx } from "@/modules/identity/session";
 import { getOrder } from "@/modules/orders/service";
+import { createFromOrderAction } from "../../requisitions/actions";
 import { closeOrderAction, issueStockAction } from "../actions";
 
 export default async function OrderPage({ params }: { params: Promise<{ id: string }> }) {
@@ -24,6 +25,14 @@ export default async function OrderPage({ params }: { params: Promise<{ id: stri
   return (
     <>
       <PageHeader title={`${order.number} ${order.customer}`}>
+        {short > 0 && can(ctx.actor.role, "requisitions.create") ? (
+          <ActionForm
+            action={createFromOrderAction}
+            submitLabel={t("requisitions.createFromOrder")}
+          >
+            <input type="hidden" name="orderId" value={order.id} />
+          </ActionForm>
+        ) : null}
         {isOpen && can(ctx.actor.role, "orders.manage")
           ? (["completed", "cancelled"] as const).map((status) => (
               <ActionForm

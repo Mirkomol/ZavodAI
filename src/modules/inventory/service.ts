@@ -1,4 +1,4 @@
-import { and, asc, desc, eq, ilike, inArray, or, type SQL, sql } from "drizzle-orm";
+import { and, asc, desc, eq, ilike, inArray, notInArray, or, type SQL, sql } from "drizzle-orm";
 import { z } from "zod";
 import { AppError } from "@/lib/errors";
 import { nonNegativeQuantity, positiveQuantity, roundQuantity } from "@/lib/quantity";
@@ -7,6 +7,7 @@ import { items } from "@/modules/catalog/schema";
 import { type Ctx, requirePermission } from "@/modules/identity/context";
 import { users } from "@/modules/identity/schema";
 import { orderRequirements, orders } from "@/modules/orders/schema";
+import { requisitionLines, requisitions } from "@/modules/requisitions/schema";
 import { stockLevels, stockMovements } from "./schema";
 
 export interface StockFilter {
@@ -30,6 +31,26 @@ export async function listStock(ctx: Ctx, filter: StockFilter = {}) {
     .groupBy(orderRequirements.itemId)
     .as("reserved");
 
+  // Loyihalar ham kiradi: aks holda ikki planchi bir detalga ikki marta zayavka ochadi.
+  const incoming = ctx.db
+    .select({
+      itemId: requisitionLines.itemId,
+      total:
+        sql<number>`sum(${requisitionLines.quantity} - ${requisitionLines.received} - ${requisitionLines.writtenOff})`
+          .mapWith(Number)
+          .as("incoming_total"),
+    })
+    .from(requisitionLines)
+    .innerJoin(
+      requisitions,
+      and(
+        eq(requisitions.id, requisitionLines.requisitionId),
+        notInArray(requisitions.stage, ["completed", "cancelled"]),
+      ),
+    )
+    .groupBy(requisitionLines.itemId)
+    .as("incoming");
+
   const conditions: SQL[] = [];
   if (filter.search) {
     const pattern = `%${filter.search.replace(/[\\%_]/g, "\\$&")}%`;
@@ -52,11 +73,12 @@ export async function listStock(ctx: Ctx, filter: StockFilter = {}) {
       minStock: items.minStock,
       onHand: sql<number>`coalesce(${stockLevels.onHand}, 0)`.mapWith(Number),
       reserved: sql<number>`coalesce(${reserved.total}, 0)`.mapWith(Number),
-      incoming: sql<number>`0`.mapWith(Number),
+      incoming: sql<number>`coalesce(${incoming.total}, 0)`.mapWith(Number),
     })
     .from(items)
     .leftJoin(stockLevels, eq(stockLevels.itemId, items.id))
     .leftJoin(reserved, eq(reserved.itemId, items.id))
+    .leftJoin(incoming, eq(incoming.itemId, items.id))
     .where(and(...conditions))
     .orderBy(asc(items.code));
 }

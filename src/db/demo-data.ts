@@ -353,3 +353,96 @@ export const DEMO_ORDERS = [
   { number: "B-102", product: 1, quantity: 1, customer: "Sergeli Logistika", dueInDays: 52 },
   { number: "B-103", product: 0, quantity: 1, customer: "Yunusobod Klinika", dueInDays: 71 },
 ] as const;
+
+type DemoStage = "draft" | "director" | "engineer" | "procurement" | "finance";
+
+interface DemoRequisition {
+  note: string;
+  /** Zayavka shu bosqichda qoldiriladi. */
+  stopAt?: DemoStage;
+  /** Shu bosqichda necha kundan beri turibdi. */
+  waitingDays?: number;
+  /** Tölangan bölsa: necha kun oldin tölangan. Yetkazish shundan hisoblanadi. */
+  paidDaysAgo?: number;
+  transport?: "transit" | "customs" | "arrived";
+  /** Kelgan ulush: 1 bölsa töliq qabul qilingan. */
+  receivedShare?: number;
+  lines: [code: string, quantity: number, unitPrice: number, currency: "USD" | "CNY" | "UZS"][];
+}
+
+export const DEMO_REQUISITIONS: DemoRequisition[] = [
+  {
+    note: "Motorlar va invertor",
+    paidDaysAgo: 52,
+    transport: "customs",
+    lines: [
+      ["MTR-630", 2, 14800, "CNY"],
+      ["INV-11", 2, 3900, "CNY"],
+    ],
+  },
+  {
+    note: "Rels va arqon",
+    paidDaysAgo: 23,
+    transport: "transit",
+    lines: [
+      ["RLS-T89", 260, 18.5, "USD"],
+      ["TRS-10", 300, 2.4, "USD"],
+    ],
+  },
+  {
+    note: "Qavat eshiklari",
+    paidDaysAgo: 12,
+    transport: "transit",
+    lines: [
+      ["ESH-Q", 20, 1650, "CNY"],
+      ["ESH-K", 2, 4200, "CNY"],
+    ],
+  },
+  {
+    note: "Kabina metali",
+    paidDaysAgo: 9,
+    transport: "arrived",
+    receivedShare: 0.5,
+    lines: [
+      ["KAB-630", 2, 11_500_000, "UZS"],
+      ["YUK-50", 20, 420_000, "UZS"],
+    ],
+  },
+  {
+    note: "Mahkamlagichlar",
+    paidDaysAgo: 30,
+    transport: "arrived",
+    receivedShare: 1,
+    lines: [
+      ["BLT-M12", 300, 4_200, "UZS"],
+      ["ANK-16", 100, 9_800, "UZS"],
+    ],
+  },
+  {
+    note: "Yuk lifti motori",
+    stopAt: "finance",
+    waitingDays: 6,
+    lines: [["MTR-1000", 1, 21500, "CNY"]],
+  },
+  {
+    note: "Boshqaruv shkafi",
+    stopAt: "procurement",
+    waitingDays: 2,
+    lines: [["SHK-01", 3, 0, "USD"]],
+  },
+  {
+    note: "Kabina karkasi 1000 kg",
+    stopAt: "engineer",
+    waitingDays: 5,
+    lines: [["KAB-1000", 1, 0, "UZS"]],
+  },
+  {
+    note: "Xavfsizlik uzellari",
+    stopAt: "director",
+    waitingDays: 1,
+    lines: [
+      ["BUF-02", 6, 0, "USD"],
+      ["OGR-01", 4, 0, "USD"],
+    ],
+  },
+];

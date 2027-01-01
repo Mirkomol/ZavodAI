@@ -12,8 +12,8 @@ Zayavkalar Excelda qölda yozilib, bölimdan bölimga alohida fayllarda yuradi. 
 
 - [x] Kirish, rollar, audit jurnali, özbek va rus tillari
 - [x] Katalog, BOM, buyurtmalar va sklad
-- [ ] Zayavka va tasdiqlash yöli
-- [ ] Xarid va yetkazish nazorati
+- [x] Zayavka va tasdiqlash yöli
+- [x] Xarid va yetkazish nazorati (yashil, sariq, qizil)
 - [ ] Dashboard, ogohlantirishlar, Telegram bot
 - [ ] Excel bilan ikki tomonlama ishlash
 - [ ] AI analitik

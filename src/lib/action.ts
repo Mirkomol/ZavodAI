@@ -1,5 +1,6 @@
 import "server-only";
 import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
 import { ZodError } from "zod";
 import type { Ctx } from "@/modules/identity/context";
 import { requireCtx } from "@/modules/identity/session";
@@ -25,4 +26,17 @@ export async function runAction(work: (ctx: Ctx) => Promise<unknown>): Promise<A
   }
   revalidatePath("/", "layout");
   return { status: "ok" };
+}
+
+/** Yangi yozuv ochib, uning sahifasiga ötkazadi. */
+export async function runAndOpen(
+  work: (ctx: Ctx) => Promise<string>,
+  path: (id: string) => string,
+): Promise<ActionState> {
+  let id = "";
+  const state = await runAction(async (ctx) => {
+    id = await work(ctx);
+  });
+  if (state.status === "ok") redirect(path(id));
+  return state;
 }

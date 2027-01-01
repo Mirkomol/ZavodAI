@@ -9,6 +9,7 @@ import { createOrder } from "@/modules/orders/service";
 import { suppliers } from "@/modules/suppliers/schema";
 import type { Database } from "./client";
 import { DEMO_ITEMS, DEMO_ORDERS, DEMO_PRODUCTS, DEMO_SUPPLIERS } from "./demo-data";
+import { seedRequisitions } from "./seed-requisitions";
 
 const DEMO_NAMES: Record<Role, string> = {
   admin: "Aziz Karimov",
@@ -101,6 +102,7 @@ export async function seedDemo(
         dueDate: addDays(today, dueInDays),
       });
     }
+    await seedRequisitions(as, timeZone);
     return true;
   });
 }

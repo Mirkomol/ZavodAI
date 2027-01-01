@@ -1,35 +1,49 @@
 import {
   Boxes,
+  ClipboardCheck,
   ClipboardList,
   Factory,
   House,
   type LucideIcon,
   Network,
+  Settings,
+  Truck,
   Users,
   Warehouse,
 } from "lucide-react";
 import { getTranslations } from "next-intl/server";
+import type messages from "@/messages/uz.json";
 import type { Actor } from "@/modules/identity/context";
 import { can, type Permission } from "@/modules/identity/roles";
 import { LocaleSwitch } from "./locale-switch";
 import { NavLink } from "./nav-link";
 import { SignOut } from "./sign-out";
 
+type Messages = typeof messages;
+
 interface NavItem {
   href: string;
-  key: "home" | "orders" | "items" | "products" | "suppliers" | "users" | "audit";
+  key: keyof Omit<Messages["nav"], "label" | "signOut">;
   icon: LucideIcon;
   permission?: Permission;
 }
 
 const ITEMS: NavItem[] = [
   { href: "/", key: "home", icon: House },
+  {
+    href: "/requisitions",
+    key: "requisitions",
+    icon: ClipboardCheck,
+    permission: "requisitions.view",
+  },
+  { href: "/deliveries", key: "deliveries", icon: Truck, permission: "deliveries.view" },
   { href: "/orders", key: "orders", icon: Factory, permission: "catalog.view" },
   { href: "/items", key: "items", icon: Warehouse, permission: "catalog.view" },
   { href: "/products", key: "products", icon: Network, permission: "catalog.view" },
   { href: "/suppliers", key: "suppliers", icon: Boxes, permission: "suppliers.view" },
   { href: "/users", key: "users", icon: Users, permission: "users.manage" },
   { href: "/audit", key: "audit", icon: ClipboardList, permission: "audit.view" },
+  { href: "/settings", key: "settings", icon: Settings, permission: "settings.manage" },
 ];
 
 export async function Sidebar({ actor }: { actor: Actor }) {

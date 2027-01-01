@@ -5,6 +5,7 @@ x-app-env: &app-env
   APP_URL: ${APP_URL:-http://localhost:3100}
   AUTH_SECRET: ${AUTH_SECRET:-}
   APP_TIMEZONE: ${APP_TIMEZONE:-Asia/Tashkent}
+  STORAGE_DIR: /data/storage
 
 services:
   db:
@@ -38,8 +39,11 @@ services:
     environment: *app-env
     ports:
       - "127.0.0.1:3100:3100"
+    volumes:
+      - files:/data/storage
     depends_on:
       migrate: { condition: service_completed_successfully }
 
 volumes:
   db:
+  files:
