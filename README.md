@@ -57,6 +57,8 @@ AI'siz ham hamma hisob, ranglar va zayavka tekshiruvi ishlaydi. Izoh va chat uch
 
 `pnpm db:seed` örniga bösh bazada `pnpm admin:create` ni ishga tushiring: u birinchi administratorni ochadi, qolgan xodimlarni administrator saytda qöshadi. Detallarni Excel fayldan yuklash mumkin.
 
+Dockerda: `docker compose --profile app run --rm migrate pnpm exec tsx scripts/create-admin.ts`
+
 - Boshqa kompyuterlardan kirilsa, `APP_URL` ga töliq manzilni yozing va HTTPS qöying (masalan Caddy yoki Nginx orqali): shifrlanmagan tarmoqda parol ochiq uzatiladi.
 - Zaxira nusxa: `docker compose exec -T db pg_dump -U zavod -Fc zavod > zavod.dump`. Chizmalar `STORAGE_DIR` papkasida (Dockerda `files` hajmida), uni ham nusxalang.
 

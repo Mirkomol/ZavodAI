@@ -14,6 +14,7 @@ x-app-env: &app-env
 services:
   db:
     image: postgres:18-alpine
+    restart: unless-stopped
     environment:
       POSTGRES_USER: zavod
       POSTGRES_PASSWORD: zavod
@@ -41,6 +42,7 @@ services:
     profiles: [app]
     build: { context: ., target: web }
     environment: *app-env
+    restart: unless-stopped
     ports:
       - "127.0.0.1:3100:3100"
     volumes:
