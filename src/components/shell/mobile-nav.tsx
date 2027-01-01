@@ -1,6 +1,7 @@
 import { Bell, LayoutGrid } from "lucide-react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
+import { AiOrb } from "@/components/ai/ai-orb";
 import type { Actor } from "@/modules/identity/context";
 import { AppIcon } from "./app-icon";
 import { MenuSheet } from "./menu-sheet";
@@ -9,6 +10,8 @@ import { NavLink } from "./nav-link";
 import { NavList } from "./nav-list";
 import { UnreadCount } from "./unread-count";
 import { UserCard } from "./user-card";
+
+const ANALYST_HREF = "/analyst";
 
 const tab =
   "grid cursor-pointer justify-items-center gap-0.5 py-1.5 text-[0.6875rem] font-medium text-steel-500 aria-[current=page]:text-blueprint";
@@ -36,7 +39,11 @@ export function MobileNav({ actor, unread }: { actor: Actor; unread: number }) {
       >
         {navFor(actor.role).tabs.map(({ href, key, icon: Icon }) => (
           <NavLink key={href} href={href} className={tab}>
-            <Icon aria-hidden className="size-5.5" />
+            {href === ANALYST_HREF ? (
+              <AiOrb className="-mt-5 size-11 shadow-lg" />
+            ) : (
+              <Icon aria-hidden className="size-5.5" />
+            )}
             {t(`nav.${key}`)}
           </NavLink>
         ))}

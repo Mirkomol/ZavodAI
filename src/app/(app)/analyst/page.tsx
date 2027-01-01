@@ -1,9 +1,9 @@
 import { getTranslations } from "next-intl/server";
-import { PageHeader, Panel } from "@/components/ui/page";
+import { AiOrb } from "@/components/ai/ai-orb";
+import { Chat } from "@/components/ai/chat";
 import { getModel } from "@/modules/ai/provider";
 import { can } from "@/modules/identity/roles";
 import { requireCtx } from "@/modules/identity/session";
-import { Chat } from "./chat";
 import { ReportPanel } from "./report-panel";
 
 export default async function AnalystPage({
@@ -15,17 +15,22 @@ export default async function AnalystPage({
   const t = await getTranslations("analyst");
   const { kind } = await searchParams;
   return (
-    <>
-      <PageHeader title={t("title")} hint={t("hint")} />
-      <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-2">
-        {can(ctx.actor.role, "analytics.view") ? (
-          <ReportPanel kind={kind === "weekly" ? "weekly" : "daily"} />
-        ) : null}
-        <Panel>
-          <h2 className="mb-4">{t("chat")}</h2>
-          {getModel() ? <Chat /> : <p className="max-w-prose text-steel-700">{t("off")}</p>}
-        </Panel>
-      </div>
-    </>
+    <div className="grid grid-cols-1 gap-6">
+      <section className="ai-surface grid grid-cols-1 justify-items-center gap-6 px-5 py-8 md:px-10 md:py-12">
+        <div className="grid justify-items-center gap-4 text-center">
+          <AiOrb className="size-18" />
+          <h1 className="text-4xl">{t("title")}</h1>
+          <p className="max-w-prose text-lg">{t("hint")}</p>
+        </div>
+        {getModel() ? (
+          <Chat className="w-full max-w-3xl" />
+        ) : (
+          <p className="max-w-prose">{t("off")}</p>
+        )}
+      </section>
+      {can(ctx.actor.role, "analytics.view") ? (
+        <ReportPanel kind={kind === "weekly" ? "weekly" : "daily"} />
+      ) : null}
+    </div>
   );
 }

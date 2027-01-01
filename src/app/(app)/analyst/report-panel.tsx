@@ -46,22 +46,24 @@ export async function ReportPanel({ kind }: { kind: ReportKind }) {
         </nav>
       </div>
       {report && totals ? (
-        <div className="grid gap-5">
-          <p className="text-sm text-steel-700">{t("asOf", { day: formatDay(report.day) })}</p>
-          {report.note ? (
-            <NoteView note={report.note[locale]} links={report.links} />
-          ) : (
-            <p>{t(calm ? "calm" : "noNote")}</p>
-          )}
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+          <div className="grid content-start gap-4">
+            <p className="text-sm text-steel-700">{t("asOf", { day: formatDay(report.day) })}</p>
+            {report.note ? (
+              <NoteView note={report.note[locale]} links={report.links} />
+            ) : (
+              <p>{t(calm ? "calm" : "noNote")}</p>
+            )}
+          </div>
           <section>
-            <h3 className="mb-2 font-semibold">{t("numbers")}</h3>
-            <dl className="divide-y divide-steel-100 border-y border-steel-200 text-sm">
+            <h3 className="mb-2.5 font-semibold">{t("numbers")}</h3>
+            <dl className="divide-y divide-steel-200 rounded-control bg-steel-50 px-4">
               {TOTALS.map((key) => (
-                <div key={key} className="flex justify-between gap-4 py-1.5">
-                  <dt>{t(`totals.${key}`)}</dt>
+                <div key={key} className="flex items-baseline justify-between gap-4 py-2">
+                  <dt className="text-sm">{t(`totals.${key}`)}</dt>
                   <dd
                     className={cn(
-                      "font-medium tabular-nums",
+                      "font-display text-lg font-bold",
                       ALARMS.includes(key) && totals[key] > 0 && "text-late",
                     )}
                   >

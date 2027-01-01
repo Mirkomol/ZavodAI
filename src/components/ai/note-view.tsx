@@ -1,5 +1,6 @@
 import { useTranslations } from "next-intl";
 import type { Note } from "@/modules/ai/notes";
+import { ActionList } from "./action-list";
 import { NoteText } from "./note-text";
 
 export function NoteView({ note, links }: { note: Note; links?: Record<string, string> }) {
@@ -9,8 +10,8 @@ export function NoteView({ note, links }: { note: Note; links?: Record<string, s
       <NoteText text={note.summary} links={links} />
       {note.actions.length > 0 ? (
         <div>
-          <h3 className="mb-1 font-semibold">{t("whatToDo")}</h3>
-          <NoteText text={note.actions.map((action) => `- ${action}`).join("\n")} links={links} />
+          <h3 className="mb-2.5 font-semibold">{t("whatToDo")}</h3>
+          <ActionList actions={note.actions} links={links} />
         </div>
       ) : null}
     </div>

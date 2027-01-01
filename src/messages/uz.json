@@ -565,7 +565,7 @@
     },
     "chat": "Savol berish",
     "ask": "Savolingiz",
-    "placeholder": "Masalan: qaysi buyurtma kechikadi?",
+    "placeholder": "Savolingizni yozing",
     "send": "Yuborish",
     "stop": "Töxtatish",
     "looking": "Ma'lumotlarni qarayapman",
@@ -574,10 +574,12 @@
     "off": "AI hali ulanmagan. Administrator .env faylidagi AI_API_KEY ga kalit yozib, tizimni qayta ishga tushirishi kerak. Hisobot va tekshiruvlar usiz ham ishlaydi.",
     "examples": {
       "risk": "Hozir eng katta xavf nima?",
-      "late": "Qaysi yuklar kechikyapti va nega muhim?",
+      "late": "Qaysi yuklar kechikyapti?",
       "stock": "Qaysi detallar tugab qolyapti?"
     },
-    "hint": "Tizim raqamlarni hisoblaydi, AI esa nima xavfli va avval nima qilish kerakligini tushuntiradi."
+    "hint": "Tizim raqamlarni hisoblaydi, AI esa nima xavfli va avval nima qilish kerakligini tushuntiradi.",
+    "refreshShort": "Yangilash",
+    "fullReport": "Töliq hisobot"
   },
   "check": {
     "title": "Zayavka tekshiruvi",

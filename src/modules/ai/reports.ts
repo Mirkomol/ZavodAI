@@ -78,6 +78,11 @@ export async function refreshReport(
   if (model) await chargeUsage(ctx);
   const { values, failure } = await buildReport(ctx, model, kind, timeZone);
   const { facts, links, note } = values;
+  if (failure) {
+    // AI vaqtincha javob bermasa, bugungi tayyor xulosani bösh hisobot bilan almashtirmaymiz.
+    const current = await getLatestReport(ctx, kind);
+    if (current?.note && current.day === values.day) throw failure;
+  }
   await ctx.db
     .insert(aiReports)
     .values(values)

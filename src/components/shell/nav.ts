@@ -37,8 +37,8 @@ const GROUPS: NavGroup[] = [
   {
     key: "work",
     items: [
+      { href: "/analyst", key: "analyst", icon: Sparkles, tile: "ai-gradient" },
       { href: "/", key: "home", icon: House, tile: "bg-[#0a84ff]" },
-      { href: "/analyst", key: "analyst", icon: Sparkles, tile: "bg-[#a550e6]" },
       { href: "/notifications", key: "notifications", icon: Bell, tile: "bg-[#5e5ce6]" },
     ],
   },
@@ -124,7 +124,7 @@ const GROUPS: NavGroup[] = [
 ];
 
 /** Telefonda pastki qatorda turadigan bölimlar, qolgani "Menyu" ichida. */
-const TABS = ["/", "/requisitions", "/deliveries", "/analyst"];
+const TABS = ["/", "/requisitions", "/analyst", "/deliveries"];
 
 export function navFor(role: Role) {
   const groups = GROUPS.map(({ key, items }) => ({

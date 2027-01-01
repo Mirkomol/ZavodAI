@@ -37,6 +37,8 @@ Kompyuteringizdagi faylni tizim özi öqimaydi, uni yuborish kerak.
 
 ## AI analitik
 
+AI analitik bosh sahifaning eng tepasida turadi: bugungi xulosa, avval nima qilish kerakligi va savol yozadigan joy. Xulosani "Yangilash" bilan qayta yozdirasiz. Menyudagi **AI analitik** sahifasida töliq hisobot va raqamlar bor. Umumiy xulosa faqat tahlil ruxsati borlarga körinadi, savolni hamma bera oladi.
+
 - **Hisobot** ish kunlari 8:00 da tayyorlanadi, dushanba kuni haftalik. Istalgan payt "Hozirgi holatni tahlil qilish" ni bosish mumkin.
 - **Savol berish**: masalan "Qaysi buyurtma kechikadi?". AI faqat siz köra oladigan ma'lumotni öqiydi va hech narsani özgartirmaydi.
 - Javobdagi zayavka raqamini bosib, manbani tekshiring. AI xato qilishi mumkin, muhim qarorni raqamning öziga qarab qabul qiling.

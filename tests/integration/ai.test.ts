@@ -178,6 +178,13 @@ describe("hisobot", () => {
     expect((await getLatestReport(t.as("director"), "weekly"))?.note?.ru.summary).toBe(
       "Yangilandi",
     );
+    // Keyingi uzilish tayyor xulosani öchirmaydi.
+    await expect(refreshReport(t.as("planner"), refuses(503), "weekly", TZ)).rejects.toMatchObject({
+      code: "aiUnavailable",
+    });
+    expect((await getLatestReport(t.as("director"), "weekly"))?.note?.ru.summary).toBe(
+      "Yangilandi",
+    );
     expect(await t.db.$count(aiReports, eq(aiReports.kind, "weekly"))).toBe(1);
   });
 

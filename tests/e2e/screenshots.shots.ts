@@ -14,6 +14,7 @@ const SHOTS: {
   height?: number;
   width?: number;
 }[] = [
+  { file: "analyst", role: "director", url: "/analyst", height: 1100 },
   { file: "dashboard", role: "director", url: "/", height: 1000 },
   { file: "requisition", role: "planner", url: "/requisitions", open: /^Z-0009$/, height: 900 },
   {
@@ -27,8 +28,10 @@ const SHOTS: {
   { file: "excel", role: "planner", url: "/excel" },
   { file: "phone", role: "director", url: "/", height: 844, width: 390 },
   { file: "deliveries", role: "procurement", url: "/deliveries" },
-  { file: "analyst", role: "director", url: "/analyst" },
 ];
+
+// Tartib bilan: AI hisoboti birinchi rasmda yoziladi, bosh sahifa shuni körsatadi.
+test.describe.configure({ mode: "default" });
 
 for (const { file, role, url, open, height = 800, width = 1280 } of SHOTS) {
   test.describe(file, () => {

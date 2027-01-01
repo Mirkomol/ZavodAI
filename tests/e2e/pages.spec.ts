@@ -48,6 +48,21 @@ for (const role of ROLES) {
   });
 }
 
+test("bosh sahifa AI analitik bilan boshlanadi", async ({ browser }) => {
+  for (const role of ["director", "warehouse"] as const) {
+    const page = await pageFor(browser, role);
+    await page.goto("/");
+    const ai = page.locator("main section").first();
+    await expect(ai).toHaveAccessibleName("AI analitik");
+    await expect(ai.getByRole("heading", { level: 1 })).toContainText("Salom");
+    // Umumiy hisobot faqat tahlilga ruxsati borlarga körinadi.
+    await expect(ai.getByRole("heading", { name: "Nima qilish kerak" })).toHaveCount(
+      role === "director" ? 1 : 0,
+    );
+    await expect(page.locator("aside nav a").first()).toHaveText("AI analitik");
+  }
+});
+
 test("telefonda menyu ochiladi, bölim tanlangach yopiladi", async ({ browser }) => {
   const page = await pageFor(browser, "admin");
   await page.setViewportSize({ width: 375, height: 812 });
