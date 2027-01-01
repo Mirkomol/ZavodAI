@@ -1,5 +1,6 @@
-import { getFormatter, getTranslations } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
 import { ActionForm } from "@/components/action-form";
+import { Moment } from "@/components/day";
 import { Quantity } from "@/components/quantity";
 import { StockBadge } from "@/components/stock-badge";
 import { Field, Input } from "@/components/ui/field";
@@ -19,9 +20,8 @@ export default async function ItemPage({ params }: { params: Promise<{ id: strin
   const ctx = await requireCtx();
   const item = await loadById((await params).id, (id) => getItem(ctx, id));
   const canManage = can(ctx.actor.role, "catalog.manage");
-  const [t, format, [stock], movements, suppliers] = await Promise.all([
+  const [t, [stock], movements, suppliers] = await Promise.all([
     getTranslations(),
-    getFormatter(),
     listStock(ctx, { itemIds: [item.id] }),
     listMovements(ctx, item.id),
     canManage && can(ctx.actor.role, "suppliers.view") ? listSuppliers(ctx) : [],
@@ -54,8 +54,8 @@ export default async function ItemPage({ params }: { params: Promise<{ id: strin
         </dl>
       ) : null}
 
-      <div className="grid items-start gap-6 xl:grid-cols-2">
-        <div className="grid gap-6">
+      <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-2">
+        <div className="grid grid-cols-1 gap-6">
           {can(ctx.actor.role, "stock.adjust") ? (
             <Panel>
               <h2 className="mb-4">{t("stock.count")}</h2>
@@ -121,7 +121,7 @@ export default async function ItemPage({ params }: { params: Promise<{ id: strin
                 {movements.map((movement) => (
                   <tr key={movement.id}>
                     <Td className="whitespace-nowrap">
-                      {format.dateTime(movement.at, { dateStyle: "short", timeStyle: "short" })}
+                      <Moment value={movement.at} />
                     </Td>
                     <Td>{t(`stock.${movement.kind}`)}</Td>
                     <Td className="text-right font-medium">

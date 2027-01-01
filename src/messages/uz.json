@@ -15,7 +15,8 @@
     "suppliers": "Yetkazib beruvchilar",
     "requisitions": "Zayavkalar",
     "deliveries": "Yetkazish",
-    "settings": "Sozlamalar"
+    "settings": "Sozlamalar",
+    "notifications": "Xabarlar"
   },
   "login": {
     "title": "Tizimga kirish",
@@ -29,7 +30,9 @@
   },
   "home": {
     "greeting": "Salom, {name}",
-    "role": "Sizning vazifangiz: {role}"
+    "tasks": "Sizning qaroringiz kutilmoqda",
+    "incoming": "Skladga kelayotgan yuklar",
+    "nothingYet": "Hozir sizdan kutilayotgan ish yöq. Yangi vazifa kelsa, xabar olasiz."
   },
   "roles": {
     "admin": "Administrator",
@@ -305,6 +308,90 @@
     "colors": "Ogohlantirish muddatlari",
     "warnDays": "Sariq rang: muddatga necha kun qolganda",
     "stuckDays": "Zayavka bir bosqichda necha kundan köp tursa tiqilgan hisoblanadi"
+  },
+  "dashboard": {
+    "shaft": "Zayavkalar qaysi bölimda",
+    "shaftHint": "Har katak bitta zayavka, yetkazish qavatida bitta yuk. Qizil: tiqilib qolgan yoki kechikkan.",
+    "floor": "{total, plural, =0 {bösh} other {#}}",
+    "floorStuck": "{total} ta, shundan {stuck} tasi tiqilgan",
+    "attention": "E'tibor kerak",
+    "calm": "Hammasi joyida: kechikkan yuk ham, tiqilib qolgan zayavka ham yöq.",
+    "more": "Yana {count} ta",
+    "stuckAt": "{stage} bölimida turibdi",
+    "deliveries": "Yöldagi yuklar",
+    "noDeliveries": "Hozir yölda yuk yöq.",
+    "orders": "Buyurtmalar tayyorligi",
+    "ordersHint": "Qoldiq va yöldagi yuk muddati yaqin buyurtmaga birinchi ajratiladi. Tölanmagan zayavka bugun tölansa deb hisoblangan.",
+    "noOrders": "Ochiq buyurtma yöq.",
+    "order": "Buyurtma",
+    "dueDate": "Topshirish sanasi",
+    "readyOn": "Detallar töliq böladi",
+    "unknownDate": "Sana nomalum",
+    "blocking": "Ushlab turgan detal",
+    "state": "Holat",
+    "shortage": "{count, plural, other {# xil detal buyurtma qilinmagan}}",
+    "today": "Hammasi bor",
+    "suppliers": "Yetkazib beruvchilar va'dasi",
+    "supplier": "Yetkazib beruvchi",
+    "onTime": "Öz vaqtida",
+    "onTimeValue": "{total} tadan {onTime} tasi",
+    "averageLate": "Örtacha kechikish",
+    "days": "{days, plural, =0 {yöq} other {# kun}}",
+    "noSuppliers": "Birinchi yuk kelgach, kim va'dasida turishi shu yerda körinadi.",
+    "lowStock": "{count, plural, other {# xil detal minimal qoldiqdan kam}}",
+    "openLowStock": "Detallarni körish"
+  },
+  "risk": {
+    "overdue": "Muddati ötgan",
+    "partsLate": "Detallar kechikadi",
+    "unknownDate": "Sana nomalum",
+    "shortage": "Detal yetishmaydi",
+    "tight": "Vaqt tiğiz",
+    "none": "Ulguradi"
+  },
+  "notifications": {
+    "title": "Xabarlar",
+    "unread": "{count, plural, other {# ta öqilmagan xabar}}",
+    "markAll": "Hammasini öqilgan qilish",
+    "empty": "Hali xabar yöq. Zayavka navbati sizga kelsa yoki yuk kechiksa, shu yerda chiqadi.",
+    "new": "Yangi",
+    "kinds": {
+      "requisitionWaiting": "{number} sizning qaroringizni kutmoqda ({stage}).",
+      "requisitionReturned": "{number} sizga qaytarildi ({stage}). Sabab: {reason}",
+      "requisitionCancelled": "{number} bekor qilindi. Sabab: {reason}",
+      "requisitionCompleted": "{number} böyicha hamma detal skladga qabul qilindi.",
+      "requisitionStuck": "{number} {stage} bölimida {days, plural, other {# kundan beri}} turibdi.",
+      "deliveryWarn": "{number} ({supplier}) muddatiga {days, plural, =0 {bugun yetdi} other {# kun qoldi}}.",
+      "deliveryLate": "{number} ({supplier}) {days, plural, other {# kun kechikdi}}.",
+      "deliverySlipped": "{number} kutilayotgan sanasi {date} ga surildi. Sabab: {reason}",
+      "stockLow": "{count, plural, other {# xil detal}} minimal qoldiqdan kam. Zayavka ochish kerak."
+    }
+  },
+  "telegram": {
+    "title": "Telegram",
+    "intro": "Muhim xabarlar Telegramga ham keladi.",
+    "connect": "Telegramga ulash",
+    "openBot": "Botni ochish",
+    "steps": "Havola 15 daqiqa ishlaydi. Botda Start tugmasini bosing, keyin bu sahifani yangilang.",
+    "connected": "Telegram ulangan.",
+    "disconnect": "Telegramni uzish",
+    "off": "Bot hali yoqilmagan. Administrator bot tokenini kiritgach, shu yerda ulash tugmasi chiqadi."
+  },
+  "bot": {
+    "notLinked": "Bu chat hech kimga ulanmagan. Saytda Xabarlar sahifasini ochib, «Telegramga ulash» tugmasini bosing.",
+    "badCode": "Havola eskirgan yoki ishlatilgan. Saytdan yangisini oling.",
+    "welcome": "Salom, {name}! Endi muhim xabarlar shu yerga keladi.\n\n/vazifalar: sizdan kutilayotgan qarorlar\n/yuklar: kechikkan va muddati yaqin yuklar\n/til: русский\n/uzish: xabarlarni töxtatish",
+    "help": "Buyruqlar:\n/vazifalar: sizdan kutilayotgan qarorlar\n/yuklar: kechikkan va muddati yaqin yuklar\n/til: русский\n/uzish: xabarlarni töxtatish",
+    "tasks": "Sizning qaroringizni kutayotgan zayavkalar: {count}",
+    "noTasks": "Sizdan qaror kutayotgan zayavka yöq.",
+    "deliveries": "Kechikkan va muddati yaqin yuklar:",
+    "noDeliveries": "Hamma yuk öz vaqtida kelmoqda.",
+    "localeChanged": "Til özgartirildi: özbekcha.",
+    "unlinked": "Uzildi. Bu chatga endi xabar kelmaydi.",
+    "commandTasks": "Sizdan kutilayotgan qarorlar",
+    "commandDeliveries": "Kechikkan va muddati yaqin yuklar",
+    "commandLocale": "Русский",
+    "commandUnlink": "Xabarlarni töxtatish"
   },
   "errors": {
     "forbidden": "Bu amal uchun ruxsatingiz yöq.",

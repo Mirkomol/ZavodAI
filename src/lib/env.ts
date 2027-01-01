@@ -5,6 +5,11 @@ const schema = z.object({
   APP_URL: z.url().default("http://localhost:3100"),
   AUTH_SECRET: z.string().min(32, "AUTH_SECRET kamida 32 belgi bölishi kerak"),
   APP_TIMEZONE: z.string().default("Asia/Tashkent"),
+  /** Bösh bölsa bot ishga tushmaydi, qolgan hammasi ishlayveradi. */
+  TELEGRAM_BOT_TOKEN: z
+    .string()
+    .optional()
+    .transform((value) => value?.trim() || undefined),
 });
 
 export type Env = z.infer<typeof schema>;

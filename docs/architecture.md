@@ -3,7 +3,7 @@
 ZavodAI modulli monolit: bitta kod bazasi, ikkita jarayon.
 
 - **web**: Next.js, interfeys va API
-- **worker**: muddat tekshiruvi, hisobotlar va Telegram bot (qurilmoqda)
+- **worker**: muddat tekshiruvi (pg-boss jadvali böyicha) va Telegram bot
 - **PostgreSQL**: yagona haqiqat manbai va navbat
 
 ## Qatlamlar
@@ -14,6 +14,16 @@ ZavodAI modulli monolit: bitta kod bazasi, ikkita jarayon.
 4. `src/modules/<modul>/schema.ts`: jadvallar.
 
 Har servis `Ctx` oladi: baza ulanishi va amalni bajarayotgan xodim. Shu sababli Excel, Telegram va AI ham sayt bilan bir xil ruxsat tekshiruvidan ötadi.
+
+## Xabarlar
+
+Xabar özgarish bilan bitta tranzaksiyada `notifications` jadvaliga yoziladi. Telegramga yuborish shu jadvaldagi navbat orqali worker'da bajariladi: Telegram ishlamasa ham zayavka ötaveradi, xabar esa qayta uriniladi. Zayavka bosqichdan ötsa, eski "qaror kutmoqda" xabarlari hammada yopiladi.
+
+Muddat tekshiruvi ish vaqtida har soatda yuradi. Har voqeaning takrorlanmas kaliti bor, shuning uchun tekshiruvni istalgancha qayta ishga tushirish mumkin.
+
+## Buyurtma tayyorligi
+
+`analytics/domain/readiness.ts` qoldiq va kelayotgan yukni buyurtmalarga muddat navbati bilan taqsimlaydi. Natijada har buyurtma uchun detallar töliq böladigan kun, uni ushlab turgan detal va xavf darajasi chiqadi.
 
 ## Qarorlar
 

@@ -13,3 +13,13 @@ export function addDays(date: string, days: number): string {
 export function daysBetween(from: string, to: string): number {
   return Math.round((Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) / DAY_MS);
 }
+
+/** Bazadagi YYYY-MM-DD ekranda KK.OO.YYYY körinishida (özbek va rus odatiga mos). */
+export function formatDay(value: string): string {
+  return value.split("-").reverse().join(".");
+}
+
+export function formatMoment(value: Date, timeZone: string): string {
+  const time = new Intl.DateTimeFormat("ru", { timeZone, timeStyle: "short" }).format(value);
+  return `${formatDay(todayIn(timeZone, value))} ${time}`;
+}

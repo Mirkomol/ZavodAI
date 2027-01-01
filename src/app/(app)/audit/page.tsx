@@ -1,4 +1,5 @@
-import { getFormatter, getTranslations } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
+import { Moment } from "@/components/day";
 import { Empty, PageHeader } from "@/components/ui/page";
 import { Table, Td, Th } from "@/components/ui/table";
 import { listAudit } from "@/modules/audit/service";
@@ -6,9 +7,9 @@ import { requireCtx } from "@/modules/identity/session";
 
 export default async function AuditPage() {
   const ctx = await requireCtx();
-  const [t, format, entries] = await Promise.all([
+  const [t, entries] = await Promise.all([
     getTranslations("audit"),
-    getFormatter(),
+
     listAudit(ctx),
   ]);
   return (
@@ -31,7 +32,7 @@ export default async function AuditPage() {
             {entries.map((entry) => (
               <tr key={entry.id}>
                 <Td className="whitespace-nowrap">
-                  {format.dateTime(entry.at, { dateStyle: "short", timeStyle: "short" })}
+                  <Moment value={entry.at} />
                 </Td>
                 <Td>{entry.actorName}</Td>
                 <Td>{entry.action}</Td>

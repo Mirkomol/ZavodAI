@@ -1,6 +1,6 @@
 import { asc, desc, eq, isNotNull, isNull, type SQL, sql } from "drizzle-orm";
 import { z } from "zod";
-import { todayIn } from "@/lib/dates";
+import { daysBetween, todayIn } from "@/lib/dates";
 import { AppError } from "@/lib/errors";
 import { nonNegativeQuantity, optionalText, roundQuantity } from "@/lib/quantity";
 import { recordAudit } from "@/modules/audit/service";
@@ -8,6 +8,8 @@ import { items } from "@/modules/catalog/schema";
 import { type Ctx, requirePermission } from "@/modules/identity/context";
 import { users } from "@/modules/identity/schema";
 import { applyMovement } from "@/modules/inventory/service";
+import { DELIVERY_ALERTS } from "@/modules/notifications/domain/kinds";
+import { notify, resolveNotifications } from "@/modules/notifications/service";
 import { orders } from "@/modules/orders/schema";
 import { requisitionNumber } from "@/modules/requisitions/domain/workflow";
 import { requisitionLines, requisitions } from "@/modules/requisitions/schema";
@@ -110,6 +112,8 @@ export async function getDelivery(ctx: Ctx, id: string, timeZone: string) {
 
 /* ----------------------------- Özgartirish ----------------------------- */
 
+export const deliveryHref = (id: string) => `/deliveries/${id}`;
+
 const versioned = z.object({ id: z.uuid(), version: z.coerce.number().int().positive() });
 
 async function lockDelivery(ctx: Ctx, input: z.infer<typeof versioned>) {
@@ -190,6 +194,21 @@ export async function setForecast(ctx: Ctx, raw: z.input<typeof forecastInput>) 
       entityId: row.id,
       details: { from: row.expectedDate, to: input.expectedDate, note: input.note },
     });
+    if (daysBetween(row.promisedDate, input.expectedDate) > 0) {
+      await notify(
+        tx,
+        { permissions: ["requisitions.approveDirector", "orders.manage"], except: ctx.actor.id },
+        {
+          kind: "deliverySlipped",
+          href: deliveryHref(row.id),
+          params: {
+            number: deliveryNumber(row.sequence),
+            date: input.expectedDate,
+            reason: input.note,
+          },
+        },
+      );
+    }
   });
 }
 
@@ -203,7 +222,9 @@ async function closeIfDone(ctx: Ctx, delivery: { id: string; requisitionId: stri
     .update(deliveries)
     .set({ ...bumpVersion, ...(done ? { stage: "received" as const, receivedOn: on } : {}) })
     .where(eq(deliveries.id, delivery.id));
-  if (done) await completeIfReceived(ctx, delivery.requisitionId);
+  if (!done) return;
+  await resolveNotifications(ctx.db, deliveryHref(delivery.id), DELIVERY_ALERTS);
+  await completeIfReceived(ctx, delivery.requisitionId);
 }
 
 export const receiveInput = versioned.extend({

@@ -1,4 +1,5 @@
 import {
+  Bell,
   Boxes,
   ClipboardCheck,
   ClipboardList,
@@ -13,11 +14,13 @@ import {
 } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import type messages from "@/messages/uz.json";
-import type { Actor } from "@/modules/identity/context";
+import type { Ctx } from "@/modules/identity/context";
 import { can, type Permission } from "@/modules/identity/roles";
+import { countUnread } from "@/modules/notifications/service";
 import { LocaleSwitch } from "./locale-switch";
 import { NavLink } from "./nav-link";
 import { SignOut } from "./sign-out";
+import { UnreadCount } from "./unread-count";
 
 type Messages = typeof messages;
 
@@ -30,6 +33,7 @@ interface NavItem {
 
 const ITEMS: NavItem[] = [
   { href: "/", key: "home", icon: House },
+  { href: "/notifications", key: "notifications", icon: Bell },
   {
     href: "/requisitions",
     key: "requisitions",
@@ -46,8 +50,9 @@ const ITEMS: NavItem[] = [
   { href: "/settings", key: "settings", icon: Settings, permission: "settings.manage" },
 ];
 
-export async function Sidebar({ actor }: { actor: Actor }) {
-  const t = await getTranslations();
+export async function Sidebar({ ctx }: { ctx: Ctx }) {
+  const { actor } = ctx;
+  const [t, unread] = await Promise.all([getTranslations(), countUnread(ctx)]);
   const items = ITEMS.filter((item) => !item.permission || can(actor.role, item.permission));
   return (
     <aside className="flex flex-col gap-4 bg-ink p-4 text-white md:sticky md:top-0 md:h-dvh md:w-60">
@@ -57,6 +62,7 @@ export async function Sidebar({ actor }: { actor: Actor }) {
           <NavLink key={href} href={href}>
             <Icon aria-hidden className="size-4 shrink-0" />
             {t(`nav.${key}`)}
+            {key === "notifications" ? <UnreadCount initial={unread} /> : null}
           </NavLink>
         ))}
       </nav>

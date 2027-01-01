@@ -8,10 +8,12 @@ import { items } from "@/modules/catalog/schema";
 import { openDeliveries } from "@/modules/deliveries/create";
 import { deleteFile, readStoredFile, saveFile } from "@/modules/files/storage";
 import { type Ctx, requirePermission } from "@/modules/identity/context";
-import { can } from "@/modules/identity/roles";
+import { can, type Role } from "@/modules/identity/roles";
 import { users } from "@/modules/identity/schema";
 import { replenishment } from "@/modules/inventory/domain/planning";
 import { listStock } from "@/modules/inventory/service";
+import { REQUISITION_TODO } from "@/modules/notifications/domain/kinds";
+import { notify, resolveNotifications } from "@/modules/notifications/service";
 import { orders } from "@/modules/orders/schema";
 import { getOrder } from "@/modules/orders/service";
 import { suppliers } from "@/modules/suppliers/schema";
@@ -64,6 +66,14 @@ export async function listRequisitions(ctx: Ctx, filter: { stages?: Stage[] } = 
     .orderBy(asc(requisitions.stageEnteredAt));
   return rows.map((row) => ({ ...row, number: requisitionNumber(row.sequence) }));
 }
+
+export type RequisitionRow = Awaited<ReturnType<typeof listRequisitions>>[number];
+
+/** Zayavka hozir shu roldagi xodimning qarorini kutyaptimi. */
+export const isWaitingFor = (role: Role) => (row: { stage: Stage }) => {
+  const permission = stagePermission(row.stage);
+  return permission !== null && can(role, permission);
+};
 
 async function loadLines(ctx: Ctx, requisitionId: string) {
   const files = await ctx.db
@@ -418,16 +428,57 @@ export async function openDrawing(ctx: Ctx, drawingId: string) {
 
 /* ------------------------------ Bosqichlar ------------------------------ */
 
+export const requisitionHref = (id: string) => `/requisitions/${id}`;
+
+/** Navbati kelgan bölimga, yakunlansa yoki bekor bölsa zayavkani ochgan odamga xabar beradi. */
+async function announceMove(
+  ctx: Ctx,
+  row: { id: string; sequence: number; createdBy: string },
+  toStage: Stage,
+  reason: string | null,
+) {
+  const href = requisitionHref(row.id);
+  const number = requisitionNumber(row.sequence);
+  const except = ctx.actor.id;
+  await resolveNotifications(ctx.db, href, REQUISITION_TODO);
+  const permission = stagePermission(toStage);
+  if (permission) {
+    const base = { number, stage: toStage };
+    await notify(
+      ctx.db,
+      { permissions: [permission], except },
+      reason
+        ? { kind: "requisitionReturned", href, params: { ...base, reason } }
+        : { kind: "requisitionWaiting", href, params: base },
+    );
+  } else if (toStage === "cancelled" || toStage === "completed") {
+    await notify(
+      ctx.db,
+      { userIds: [row.createdBy], except },
+      toStage === "cancelled"
+        ? { kind: "requisitionCancelled", href, params: { number, reason: reason ?? "" } }
+        : { kind: "requisitionCompleted", href, params: { number } },
+    );
+  }
+}
+
 async function moveTo(
   ctx: Ctx,
   row: { id: string; stage: Stage; version: number },
   toStage: Stage,
   reason: string | null,
 ) {
-  await ctx.db
+  const [moved] = await ctx.db
     .update(requisitions)
     .set({ stage: toStage, stageEnteredAt: new Date(), version: row.version + 1 })
-    .where(eq(requisitions.id, row.id));
+    .where(eq(requisitions.id, row.id))
+    .returning({
+      id: requisitions.id,
+      sequence: requisitions.sequence,
+      createdBy: requisitions.createdBy,
+    });
+  if (!moved) throw new AppError("notFound");
+  await announceMove(ctx, moved, toStage, reason);
   await ctx.db.insert(requisitionEvents).values({
     requisitionId: row.id,
     fromStage: row.stage,

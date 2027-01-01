@@ -1,7 +1,8 @@
 import { Paperclip } from "lucide-react";
 import Link from "next/link";
-import { getFormatter, getTranslations } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
 import { ActionForm } from "@/components/action-form";
+import { Moment } from "@/components/day";
 import { Money } from "@/components/money";
 import { Quantity } from "@/components/quantity";
 import { SourceLabel } from "@/components/source-label";
@@ -70,9 +71,8 @@ export default async function RequisitionPage({ params }: { params: Promise<{ id
     quote: isOwner && canEdit(stage, "quote"),
     drawing: isOwner && canEdit(stage, "drawing"),
   };
-  const [t, format, suppliers, options] = await Promise.all([
+  const [t, suppliers, options] = await Promise.all([
     getTranslations(),
-    getFormatter(),
     edit.quote ? listSuppliers(ctx) : [],
     edit.list ? listItemOptions(ctx) : [],
   ]);
@@ -199,7 +199,7 @@ export default async function RequisitionPage({ params }: { params: Promise<{ id
         {requisition.note ? <span>{requisition.note}</span> : null}
       </p>
 
-      <div className="grid items-start gap-6 xl:grid-cols-[13rem_1fr]">
+      <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-[13rem_minmax(0,1fr)]">
         {stage === "cancelled" ? null : <StageShaft stage={stage} />}
         <div className="grid min-w-0 gap-6">
           {lines.length === 0 ? (
@@ -229,7 +229,7 @@ export default async function RequisitionPage({ params }: { params: Promise<{ id
           ) : null}
 
           {edit.list ? (
-            <div className="grid items-start gap-6 lg:grid-cols-2">
+            <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-2">
               <Panel>
                 <h2 className="mb-4">{t("requisitions.addLine")}</h2>
                 <ActionForm
@@ -417,8 +417,7 @@ export default async function RequisitionPage({ params }: { params: Promise<{ id
                       : t("requisitions.opening")}
                   </p>
                   <p className="text-sm text-steel-700">
-                    {event.actorName},{" "}
-                    {format.dateTime(event.at, { dateStyle: "short", timeStyle: "short" })}
+                    {event.actorName}, <Moment value={event.at} />
                   </p>
                   {event.reason ? <p className="max-w-prose">{event.reason}</p> : null}
                 </li>

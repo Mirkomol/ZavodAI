@@ -410,7 +410,7 @@ export const DEMO_REQUISITIONS: DemoRequisition[] = [
   },
   {
     note: "Mahkamlagichlar",
-    paidDaysAgo: 30,
+    paidDaysAgo: 4,
     transport: "arrived",
     receivedShare: 1,
     lines: [

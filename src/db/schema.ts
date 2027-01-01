@@ -3,6 +3,7 @@ export * from "@/modules/catalog/schema";
 export * from "@/modules/deliveries/schema";
 export * from "@/modules/identity/schema";
 export * from "@/modules/inventory/schema";
+export * from "@/modules/notifications/schema";
 export * from "@/modules/orders/schema";
 export * from "@/modules/requisitions/schema";
 export * from "@/modules/settings/schema";

@@ -6,6 +6,7 @@ x-app-env: &app-env
   AUTH_SECRET: ${AUTH_SECRET:-}
   APP_TIMEZONE: ${APP_TIMEZONE:-Asia/Tashkent}
   STORAGE_DIR: /data/storage
+  TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
 
 services:
   db:
@@ -39,6 +40,17 @@ services:
     environment: *app-env
     ports:
       - "127.0.0.1:3100:3100"
+    volumes:
+      - files:/data/storage
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+
+  worker:
+    profiles: [app]
+    build: { context: ., target: tools }
+    command: ["pnpm", "exec", "tsx", "src/worker/index.ts"]
+    environment: *app-env
+    restart: unless-stopped
     volumes:
       - files:/data/storage
     depends_on:

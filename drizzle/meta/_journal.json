@@ -29,6 +29,13 @@
       "when": 1798808580682,
       "tag": "0003_requisitions",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1798809483491,
+      "tag": "0004_notifications",
+      "breakpoints": true
     }
   ]
 }

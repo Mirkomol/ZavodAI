@@ -14,7 +14,7 @@ Zayavkalar Excelda qölda yozilib, bölimdan bölimga alohida fayllarda yuradi. 
 - [x] Katalog, BOM, buyurtmalar va sklad
 - [x] Zayavka va tasdiqlash yöli
 - [x] Xarid va yetkazish nazorati (yashil, sariq, qizil)
-- [ ] Dashboard, ogohlantirishlar, Telegram bot
+- [x] Rahbar paneli, xabarlar, Telegram bot
 - [ ] Excel bilan ikki tomonlama ishlash
 - [ ] AI analitik
 
@@ -29,7 +29,10 @@ docker compose up -d db
 pnpm db:migrate
 pnpm db:seed              # namuna xodimlar: admin@zavod.test, planner@zavod.test ...
 pnpm dev                  # http://localhost:3100
+pnpm worker               # boshqa terminalda: eslatmalar va Telegram bot
 ```
+
+Telegram bot ixtiyoriy: @BotFather bergan tokenni `.env` dagi `TELEGRAM_BOT_TOKEN` ga yozing va `pnpm worker` ni qayta ishga tushiring. Keyin har xodim Xabarlar sahifasidan özini ulaydi.
 
 Butun tizim Dockerda: `docker compose --profile app up -d --build`
 

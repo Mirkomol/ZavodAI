@@ -5,6 +5,7 @@ import { ROLES, type Role } from "@/modules/identity/roles";
 import { users } from "@/modules/identity/schema";
 import { insertUser } from "@/modules/identity/service";
 import { applyMovement } from "@/modules/inventory/service";
+import { scanDeadlines } from "@/modules/notifications/scan";
 import { createOrder } from "@/modules/orders/service";
 import { suppliers } from "@/modules/suppliers/schema";
 import type { Database } from "./client";
@@ -103,6 +104,7 @@ export async function seedDemo(
       });
     }
     await seedRequisitions(as, timeZone);
+    await scanDeadlines(tx, timeZone);
     return true;
   });
 }

@@ -20,11 +20,11 @@ export function StageShaft({ stage }: { stage: Stage }) {
           <li
             key={floor}
             aria-current={isCurrent ? "step" : undefined}
-            className="flex h-12 items-center border-t border-steel-200 px-1.5 first:border-b"
+            className="flex h-9 items-center border-t border-steel-200 px-1.5 first:border-b xl:h-12"
           >
             <span
               className={cn(
-                "flex h-9 w-full items-center gap-3 rounded-sm px-2.5 text-sm",
+                "flex h-7 w-full items-center gap-3 rounded-sm px-2.5 text-sm xl:h-9",
                 isCurrent && "bg-blueprint font-medium text-white",
                 passed && "text-ink",
                 !isCurrent && !passed && "text-steel-500",

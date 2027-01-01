@@ -1,3 +1,4 @@
+import { daysBetween } from "@/lib/dates";
 import type { ErrorCode } from "@/lib/errors";
 import type { Permission } from "@/modules/identity/roles";
 
@@ -104,6 +105,12 @@ const EDITABLE: Record<Stage, readonly LineField[]> = {
 
 export function canEdit(stage: Stage, field: LineField): boolean {
   return EDITABLE[stage].includes(field);
+}
+
+/** Bosqichda necha kun turgani. Faqat odam qarorini kutayotgan zayavka "tiqilib qolishi" mumkin. */
+export function stageWait(stage: Stage, enteredOn: string, today: string, stuckDays: number) {
+  const days = daysBetween(enteredOn, today);
+  return { days, stuck: isWorkStage(stage) && days > stuckDays };
 }
 
 export const requisitionNumber = (sequence: number) => `Z-${String(sequence).padStart(4, "0")}`;

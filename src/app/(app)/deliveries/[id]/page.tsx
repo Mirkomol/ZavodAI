@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { getFormatter, getTranslations } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
 import { ActionForm } from "@/components/action-form";
-import { Day, formatDay } from "@/components/day";
+import { Day, Moment } from "@/components/day";
 import { DeadlineBadge } from "@/components/deadline-badge";
 import { DeliveryTrack } from "@/components/delivery-track";
 import { Quantity } from "@/components/quantity";
@@ -9,6 +9,7 @@ import { Field, Input, Select } from "@/components/ui/field";
 import { PageHeader, Panel } from "@/components/ui/page";
 import { Table, Td, Th } from "@/components/ui/table";
 import { today } from "@/lib/clock";
+import { formatDay } from "@/lib/dates";
 import { env } from "@/lib/env";
 import { loadById } from "@/lib/page-params";
 import { roundQuantity } from "@/lib/quantity";
@@ -23,7 +24,7 @@ export default async function DeliveryPage({ params }: { params: Promise<{ id: s
   const delivery = await loadById((await params).id, (id) =>
     getDelivery(ctx, id, env().APP_TIMEZONE),
   );
-  const [t, format] = await Promise.all([getTranslations(), getFormatter()]);
+  const t = await getTranslations();
   const isOpen = delivery.receivedOn === null;
   const canReceive = isOpen && can(ctx.actor.role, "deliveries.receive");
   const canTrack = isOpen && can(ctx.actor.role, "deliveries.track");
@@ -145,7 +146,7 @@ export default async function DeliveryPage({ params }: { params: Promise<{ id: s
         </div>
       </dl>
 
-      <div className="grid gap-6">
+      <div className="grid grid-cols-1 gap-6">
         {canReceive ? (
           <ActionForm
             key={delivery.version}
@@ -164,7 +165,7 @@ export default async function DeliveryPage({ params }: { params: Promise<{ id: s
         )}
 
         {canTrack ? (
-          <div className="grid items-start gap-6 lg:grid-cols-3">
+          <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-3">
             <Panel>
               <h2 className="mb-4">{t("deliveries.updateStage")}</h2>
               <ActionForm action={setStageAction} submitLabel={t("deliveries.save")}>
@@ -237,8 +238,7 @@ export default async function DeliveryPage({ params }: { params: Promise<{ id: s
               <li key={event.id}>
                 <p className="font-medium">{eventText(event)}</p>
                 <p className="text-sm text-steel-700">
-                  {event.actorName},{" "}
-                  {format.dateTime(event.at, { dateStyle: "short", timeStyle: "short" })}
+                  {event.actorName}, <Moment value={event.at} />
                 </p>
                 {event.note ? <p className="max-w-prose">{event.note}</p> : null}
               </li>
