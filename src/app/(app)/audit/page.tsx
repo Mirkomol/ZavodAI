@@ -14,7 +14,7 @@ export default async function AuditPage() {
   ]);
   return (
     <>
-      <PageHeader title={t("title")} />
+      <PageHeader title={t("title")} hint={t("hint")} />
       {entries.length === 0 ? (
         <Empty>{t("empty")}</Empty>
       ) : (

@@ -18,7 +18,7 @@ export default async function ExcelPage() {
   const [t, imports] = await Promise.all([getTranslations("excel"), listImports(ctx)]);
   return (
     <>
-      <PageHeader title={t("title")} />
+      <PageHeader title={t("title")} hint={t("hint")} />
       <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-2">
         <Panel>
           <h2 className="mb-4">{t("upload")}</h2>

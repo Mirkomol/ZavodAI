@@ -62,7 +62,7 @@ export function QuoteFields({ lineId, itemCode, suppliers, initial }: QuoteField
         name={`currency.${lineId}`}
         aria-label={label("currency")}
         defaultValue={initial.currency ?? "USD"}
-        className="w-20"
+        className="w-24"
       >
         {CURRENCIES.map((currency) => (
           <option key={currency}>{currency}</option>

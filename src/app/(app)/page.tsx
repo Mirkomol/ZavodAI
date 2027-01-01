@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { Overview } from "@/components/dashboard/overview";
+import { SummaryTiles } from "@/components/dashboard/summary-tiles";
 import { DeliveryTable } from "@/components/delivery-table";
 import { RequisitionTable } from "@/components/requisition-table";
 import { PageHeader } from "@/components/ui/page";
@@ -27,8 +28,9 @@ export default async function HomePage() {
 
   return (
     <>
-      <PageHeader title={t("greeting", { name })} />
+      <PageHeader title={t("greeting", { name })} hint={t(`hints.${role}`)} />
       <div className="grid grid-cols-1 gap-8">
+        {dashboard ? <SummaryTiles data={dashboard} /> : null}
         {mine.length > 0 ? (
           <section>
             <h2 className="mb-3">{t("tasks")}</h2>

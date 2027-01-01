@@ -24,7 +24,7 @@ export default async function OrdersPage() {
   ]);
   return (
     <>
-      <PageHeader title={t("orders.title")} />
+      <PageHeader title={t("orders.title")} hint={t("orders.hint")} />
       {canManage ? (
         <Disclosure label={t("orders.add")}>
           <ActionForm

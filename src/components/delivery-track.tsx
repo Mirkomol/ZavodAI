@@ -14,7 +14,10 @@ export function DeliveryTrack({ stage, isImport }: { stage: DeliveryStage; isImp
         {path.map((step, index) => (
           <span
             key={step}
-            className={cn("h-1.5 flex-1", index <= current ? "bg-blueprint" : "bg-steel-200")}
+            className={cn(
+              "h-1.5 flex-1 rounded-full",
+              index <= current ? "bg-blueprint" : "bg-steel-200",
+            )}
           />
         ))}
       </div>

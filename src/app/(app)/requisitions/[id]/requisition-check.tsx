@@ -1,3 +1,4 @@
+import { CircleCheck } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { getFormatter, getLocale, getTranslations } from "next-intl/server";
 import { ActionForm } from "@/components/action-form";
@@ -40,7 +41,13 @@ export async function RequisitionCheck({ requisition }: { requisition: Requisiti
     getFormatter(),
     reviewRequisition(ctx, requisition, env().APP_TIMEZONE),
   ]);
-  if (findings.length === 0) return <p className="text-ok">{t("clean")}</p>;
+  if (findings.length === 0)
+    return (
+      <p className="card flex items-center gap-2.5 px-5 py-3.5 font-medium text-ok">
+        <CircleCheck aria-hidden className="size-5 shrink-0" />
+        {t("clean")}
+      </p>
+    );
   const note = await findRequisitionNote(ctx, requisition, findings, locale);
   const show = (value: number) => format.number(value, { maximumFractionDigits: 3 });
 

@@ -33,7 +33,7 @@ export default async function ItemsPage({ searchParams }: ItemsPageProps) {
 
   return (
     <>
-      <PageHeader title={t("items.title")}>
+      <PageHeader title={t("items.title")} hint={t("items.hint")}>
         <form className="flex flex-wrap items-center gap-3">
           <Input
             name="q"

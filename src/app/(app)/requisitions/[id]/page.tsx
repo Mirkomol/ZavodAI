@@ -7,7 +7,7 @@ import { ExcelLink } from "@/components/excel-link";
 import { Money } from "@/components/money";
 import { Quantity } from "@/components/quantity";
 import { SourceLabel } from "@/components/source-label";
-import { StageShaft } from "@/components/stage-shaft";
+import { StageSteps } from "@/components/stage-steps";
 import { Badge } from "@/components/ui/badge";
 import { Field, Input, Select, Textarea } from "@/components/ui/field";
 import { Empty, PageHeader, Panel } from "@/components/ui/page";
@@ -203,8 +203,8 @@ export default async function RequisitionPage({ params }: { params: Promise<{ id
         {requisition.note ? <span>{requisition.note}</span> : null}
       </p>
 
-      <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-[13rem_minmax(0,1fr)]">
-        {stage === "cancelled" ? null : <StageShaft stage={stage} />}
+      <div className="grid grid-cols-1 gap-6">
+        {stage === "cancelled" ? null : <StageSteps stage={stage} />}
         <div className="grid min-w-0 gap-6">
           {isWorkStage(stage) && lines.length > 0 ? (
             <RequisitionCheck requisition={requisition} />
@@ -227,7 +227,7 @@ export default async function RequisitionPage({ params }: { params: Promise<{ id
           )}
 
           {totals.length > 0 ? (
-            <p className="flex flex-wrap items-baseline gap-x-6 font-display text-2xl font-bold">
+            <p className="flex flex-wrap items-baseline gap-x-6 font-display text-xl font-bold">
               <span className="font-sans text-base font-medium">{t("requisitions.total")}</span>
               {totals.map(({ currency, total }) => (
                 <Money key={currency} value={total} currency={currency} />
@@ -341,10 +341,10 @@ export default async function RequisitionPage({ params }: { params: Promise<{ id
           ) : null}
 
           {isOwner && permission && stage in APPROVE_LABEL ? (
-            <Panel className="border-blueprint/40">
+            <Panel className="ring-2 ring-blueprint">
               <h2 className="mb-4">{t("requisitions.decision")}</h2>
               {pastDirector && needsReapproval(lines) ? (
-                <p className="mb-4 max-w-prose rounded-sm bg-warn-soft px-3 py-2 text-warn">
+                <p className="mb-4 max-w-prose rounded-control bg-warn-soft px-3.5 py-2.5 text-warn">
                   {t("requisitions.reapproval")}
                 </p>
               ) : null}
@@ -413,7 +413,7 @@ export default async function RequisitionPage({ params }: { params: Promise<{ id
             </Panel>
           ) : null}
 
-          <section>
+          <section className="card p-5">
             <h2 className="mb-3">{t("requisitions.history")}</h2>
             <ol className="grid gap-3 border-l-2 border-steel-300 pl-4">
               {requisition.events.map((event) => (

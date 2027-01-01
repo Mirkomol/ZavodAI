@@ -48,6 +48,19 @@ for (const role of ROLES) {
   });
 }
 
+test("telefonda menyu ochiladi, bölim tanlangach yopiladi", async ({ browser }) => {
+  const page = await pageFor(browser, "admin");
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/");
+  const users = page.getByRole("link", { name: "Xodimlar" });
+  await expect(users).toBeHidden();
+  await page.getByRole("button", { name: "Menyu" }).click();
+  await users.click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Xodimlar");
+  await expect(users).toBeHidden();
+  await expect(page.getByRole("button", { name: "Chiqish" })).toBeHidden();
+});
+
 test("ruscha tilda özbekcha matn qolmaydi", async ({ browser }) => {
   const page = await pageFor(browser, "admin");
   await page.goto("/");

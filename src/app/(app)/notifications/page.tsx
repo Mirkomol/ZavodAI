@@ -24,7 +24,7 @@ export default async function NotificationsPage() {
   ]);
   return (
     <>
-      <PageHeader title={t("notifications.title")}>
+      <PageHeader title={t("notifications.title")} hint={t("notifications.hint")}>
         {rows.some((row) => !row.readAt) ? (
           <ActionForm
             action={markAllReadAction}
@@ -37,7 +37,7 @@ export default async function NotificationsPage() {
         {rows.length === 0 ? (
           <Empty>{t("notifications.empty")}</Empty>
         ) : (
-          <ul className="divide-y divide-steel-100 rounded border border-steel-200 bg-sheet">
+          <ul className="card divide-y divide-steel-100 overflow-hidden">
             {rows.map((row) => (
               <li key={row.id}>
                 <form action={openNotificationAction}>

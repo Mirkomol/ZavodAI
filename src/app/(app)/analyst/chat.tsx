@@ -89,12 +89,18 @@ export function Chat() {
             const text = textOf(message);
             if (!text) return null;
             return message.role === "user" ? (
-              <li key={message.id} className="max-w-prose rounded bg-blueprint-soft px-4 py-3">
+              <li
+                key={message.id}
+                className="max-w-[85%] justify-self-end rounded-[1.25rem] rounded-br-md bg-blueprint px-4 py-2.5 text-white"
+              >
                 <span className="sr-only">{t("you")}: </span>
                 {text}
               </li>
             ) : (
-              <li key={message.id}>
+              <li
+                key={message.id}
+                className="max-w-[92%] justify-self-start rounded-[1.25rem] rounded-bl-md bg-steel-100 px-4 py-3"
+              >
                 <NoteText text={houseSpelling(text)} links={links} />
               </li>
             );

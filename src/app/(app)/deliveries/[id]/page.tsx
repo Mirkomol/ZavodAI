@@ -101,7 +101,7 @@ export default async function DeliveryPage({ params }: { params: Promise<{ id: s
       <PageHeader title={`${delivery.number} ${delivery.supplierName}`}>
         <DeadlineBadge deadline={delivery.deadline} received={!isOpen} />
       </PageHeader>
-      <dl className="mb-6 flex flex-wrap gap-x-10 gap-y-4">
+      <dl className="card mb-6 flex items-start p-5 flex-wrap gap-x-10 gap-y-4">
         {(
           [
             ["paidOn", delivery.paidOn],
@@ -111,7 +111,7 @@ export default async function DeliveryPage({ params }: { params: Promise<{ id: s
         ).map(([key, value]) => (
           <div key={key}>
             <dt className="text-sm text-steel-700">{t(`deliveries.${key}`)}</dt>
-            <dd className="font-display text-2xl font-bold">
+            <dd className="font-display text-xl font-bold">
               <Day value={value} />
             </dd>
           </div>
@@ -231,7 +231,7 @@ export default async function DeliveryPage({ params }: { params: Promise<{ id: s
           </div>
         ) : null}
 
-        <section>
+        <section className="card p-5">
           <h2 className="mb-3">{t("deliveries.history")}</h2>
           <ol className="grid gap-3 border-l-2 border-steel-300 pl-4">
             {delivery.events.map((event) => (

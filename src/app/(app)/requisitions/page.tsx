@@ -28,7 +28,10 @@ export default async function RequisitionsPage({ searchParams }: RequisitionsPag
 
   return (
     <>
-      <PageHeader title={t(closed ? "requisitions.closed" : "requisitions.title")}>
+      <PageHeader
+        title={t(closed ? "requisitions.closed" : "requisitions.title")}
+        hint={t("requisitions.hint")}
+      >
         <Link
           href={closed ? "/requisitions" : "/requisitions?closed=1"}
           className={buttonStyles({ variant: "secondary" })}

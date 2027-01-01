@@ -33,18 +33,12 @@ export async function ReportPanel({ kind }: { kind: ReportKind }) {
     <Panel>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <h2>{t("report")}</h2>
-        <nav className="flex gap-1 text-sm">
+        <nav aria-label={t("report")} className="segmented">
           {REPORT_KINDS.map((item) => (
             <Link
               key={item}
               href={`/analyst?kind=${item}`}
               aria-current={item === kind ? "page" : undefined}
-              className={cn(
-                "rounded px-3 py-1.5",
-                item === kind
-                  ? "bg-blueprint-soft font-medium text-blueprint"
-                  : "hover:bg-steel-100",
-              )}
             >
               {t(item)}
             </Link>

@@ -79,20 +79,20 @@ export function ReviewStep({ id, review }: { id: string; review: ImportReview })
                 {plan.conflicts.map((conflict) => {
                   const name = changeId("conflict", conflict.code, conflict.field);
                   return (
-                    <li key={name} className="rounded border border-warn-mark bg-sheet p-4">
+                    <li key={name} className="card p-5 ring-2 ring-warn-mark">
                       <fieldset>
                         <legend className="float-left mb-3 w-full">
                           {item(conflict.code)}, {fieldName(conflict.field)}
                         </legend>
                         <div className="clear-both grid gap-2 sm:grid-cols-3">
-                          <div className="rounded-sm bg-steel-50 px-3 py-2">
+                          <div className="rounded-control bg-steel-50 px-3 py-2">
                             <p className="text-sm text-steel-700">{t("review.base")}</p>
                             <p>{show(conflict.field, conflict.base)}</p>
                           </div>
                           {(["file", "system"] as const).map((side) => (
                             <label
                               key={side}
-                              className="flex cursor-pointer items-start gap-3 rounded-sm border border-steel-300 px-3 py-2 has-checked:border-blueprint has-checked:bg-blueprint-soft"
+                              className="flex cursor-pointer items-start gap-3 rounded-control border border-steel-300 px-3 py-2 has-checked:border-blueprint has-checked:bg-blueprint-soft"
                             >
                               <input
                                 type="radio"
@@ -183,7 +183,7 @@ export function ReviewStep({ id, review }: { id: string; review: ImportReview })
             <section>
               <h2 className="mb-1">{t("review.removed")}</h2>
               <p className="mb-3 text-sm text-steel-700">{t("review.removedHint")}</p>
-              <ul className="divide-y divide-steel-100 rounded border border-steel-200 bg-sheet text-sm">
+              <ul className="card divide-y divide-steel-100 overflow-hidden text-sm">
                 {plan.removed.map(({ code, changedInSystem }) => (
                   <li key={code} className="flex flex-wrap items-center gap-3 px-3 py-2">
                     {pick(changeId("remove", code), code, false)}

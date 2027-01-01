@@ -24,7 +24,7 @@ export default async function DeliveriesPage({ searchParams }: DeliveriesPagePro
 
   return (
     <>
-      <PageHeader title={t(received ? "receivedList" : "title")}>
+      <PageHeader title={t(received ? "receivedList" : "title")} hint={t("hint")}>
         <Link
           href={received ? "/deliveries" : "/deliveries?received=1"}
           className={buttonStyles({ variant: "secondary" })}

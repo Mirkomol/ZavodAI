@@ -16,7 +16,7 @@ export default async function AnalystPage({
   const { kind } = await searchParams;
   return (
     <>
-      <PageHeader title={t("title")} />
+      <PageHeader title={t("title")} hint={t("hint")} />
       <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-2">
         {can(ctx.actor.role, "analytics.view") ? (
           <ReportPanel kind={kind === "weekly" ? "weekly" : "daily"} />

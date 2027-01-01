@@ -8,7 +8,7 @@ const LABELS = { uz: "Özbekcha", ru: "Русский" } as const;
 export async function LocaleSwitch({ className }: { className?: string }) {
   const current = await getLocale();
   return (
-    <form action={setLocale} className={cn("flex gap-3 text-sm", className)}>
+    <form action={setLocale} className={cn("segmented", className)}>
       {LOCALES.map((locale) => (
         <button
           key={locale}
@@ -17,7 +17,6 @@ export async function LocaleSwitch({ className }: { className?: string }) {
           value={locale}
           lang={locale}
           aria-pressed={locale === current}
-          className="cursor-pointer underline-offset-4 opacity-70 hover:opacity-100 aria-pressed:underline aria-pressed:opacity-100"
         >
           {LABELS[locale]}
         </button>

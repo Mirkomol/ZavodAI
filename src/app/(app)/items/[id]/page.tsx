@@ -34,7 +34,7 @@ export default async function ItemPage({ params }: { params: Promise<{ id: strin
       </PageHeader>
 
       {stock ? (
-        <dl className="mb-8 flex flex-wrap gap-x-10 gap-y-4">
+        <dl className="card mb-8 flex p-5 flex-wrap gap-x-10 gap-y-4">
           {(
             [
               ["onHand", stock.onHand],
@@ -46,7 +46,7 @@ export default async function ItemPage({ params }: { params: Promise<{ id: strin
           ).map(([key, value]) => (
             <div key={key}>
               <dt className="text-sm text-steel-700">{t(`stock.${key}`)}</dt>
-              <dd className="font-display text-3xl font-bold">
+              <dd className="font-display text-2xl font-bold">
                 <Quantity value={value} unit={item.unit} />
               </dd>
             </div>

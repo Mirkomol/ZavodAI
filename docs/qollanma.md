@@ -1,6 +1,6 @@
 # Foydalanish qöllanmasi
 
-Har xodim öz hisobi bilan kiradi va faqat öz ishiga kerakli tugmalarni köradi. Tilni chap menyu pastida almashtirasiz. Parolni almashtirish uchun menyu pastidagi ismingizni bosing.
+Har xodim öz hisobi bilan kiradi va faqat öz ishiga kerakli tugmalarni köradi. Tilni chap menyu pastida almashtirasiz (telefonda pastdagi **Menyu** tugmasi ichida). Parolni almashtirish uchun menyu pastidagi ismingizni bosing.
 
 ## Ranglar
 

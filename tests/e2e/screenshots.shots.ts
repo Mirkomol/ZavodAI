@@ -6,19 +6,36 @@ import { stateOf } from "./users";
   Qöllanma va README rasmlari: SCREENSHOTS=1 pnpm test:e2e --project=screenshots
   Hammasi öylab topilgan namuna ma'lumotdan olinadi.
 */
-const SHOTS: { file: string; role: Role; url: string; open?: RegExp; height?: number }[] = [
+const SHOTS: {
+  file: string;
+  role: Role;
+  url: string;
+  open?: RegExp;
+  height?: number;
+  width?: number;
+}[] = [
   { file: "dashboard", role: "director", url: "/", height: 1000 },
   { file: "requisition", role: "planner", url: "/requisitions", open: /^Z-0009$/, height: 900 },
+  {
+    file: "requisition-decision",
+    role: "finance",
+    url: "/requisitions",
+    open: /^Z-0006$/,
+    height: 900,
+  },
+  { file: "stock", role: "planner", url: "/items?problems=1", height: 800 },
+  { file: "excel", role: "planner", url: "/excel" },
+  { file: "phone", role: "director", url: "/", height: 844, width: 390 },
   { file: "deliveries", role: "procurement", url: "/deliveries" },
   { file: "analyst", role: "director", url: "/analyst" },
 ];
 
-for (const { file, role, url, open, height = 800 } of SHOTS) {
+for (const { file, role, url, open, height = 800, width = 1280 } of SHOTS) {
   test.describe(file, () => {
     test.use({
       storageState: stateOf(role),
-      viewport: { width: 1280, height },
-      deviceScaleFactor: 1.5,
+      viewport: { width, height },
+      deviceScaleFactor: 2,
     });
     test("rasm olinadi", async ({ page }) => {
       await page.goto(url);

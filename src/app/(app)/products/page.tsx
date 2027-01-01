@@ -15,7 +15,7 @@ export default async function ProductsPage() {
   const [t, products] = await Promise.all([getTranslations(), listProducts(ctx)]);
   return (
     <>
-      <PageHeader title={t("products.title")} />
+      <PageHeader title={t("products.title")} hint={t("products.hint")} />
       {can(ctx.actor.role, "catalog.manage") ? (
         <Disclosure label={t("products.add")}>
           <ActionForm

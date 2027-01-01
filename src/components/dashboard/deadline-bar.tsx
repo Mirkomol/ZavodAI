@@ -2,9 +2,9 @@ import { useTranslations } from "next-intl";
 import { cn } from "@/lib/cn";
 
 const TONES = [
-  { tone: "late", fill: "bg-late" },
+  { tone: "late", fill: "bg-late-mark" },
   { tone: "warn", fill: "bg-warn-mark" },
-  { tone: "ok", fill: "bg-ok" },
+  { tone: "ok", fill: "bg-ok-mark" },
 ] as const;
 
 /** Yöldagi yuklarning qancha qismi kechikkan, yaqinlashgan va öz vaqtida. */
@@ -19,7 +19,7 @@ export function DeadlineBar({ counts }: { counts: Record<"late" | "warn" | "ok",
           <span
             key={tone}
             style={{ flexGrow: counts[tone] }}
-            className={cn("first:rounded-l last:rounded-r", fill)}
+            className={cn("first:rounded-l-full last:rounded-r-full", fill)}
           />
         ))}
       </div>

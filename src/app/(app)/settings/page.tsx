@@ -14,7 +14,7 @@ export default async function SettingsPage() {
   const [t, settings] = await Promise.all([getTranslations(), getSettings(ctx)]);
   return (
     <>
-      <PageHeader title={t("settings.title")} />
+      <PageHeader title={t("settings.title")} hint={t("settings.hint")} />
       <Panel className="max-w-2xl">
         <h2 className="mb-4">{t("settings.colors")}</h2>
         <ActionForm

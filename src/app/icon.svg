@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><title>ZavodAI</title>
+  <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#3b9dff"/><stop offset="1" stop-color="#0059d0"/></linearGradient></defs>
+  <rect width="64" height="64" rx="15" fill="url(#g)"/>
+  <rect x="17" y="12" width="30" height="40" rx="5" fill="#fff"/>
+  <path d="M32 12v40" stroke="#0069d9" stroke-width="2.5"/>
+  <path d="m20.500 30 4-5 4 5zM35.500 34l4 5 4-5z" fill="#0069d9"/>
+</svg>

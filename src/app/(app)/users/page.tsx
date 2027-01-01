@@ -19,7 +19,7 @@ export default async function UsersPage() {
 
   return (
     <>
-      <PageHeader title={t("title")} />
+      <PageHeader title={t("title")} hint={t("hint")} />
       <Table>
         <thead>
           <tr>

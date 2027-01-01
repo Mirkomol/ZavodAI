@@ -19,7 +19,7 @@ export default async function SuppliersPage() {
   };
   return (
     <>
-      <PageHeader title={t("suppliers.title")} />
+      <PageHeader title={t("suppliers.title")} hint={t("suppliers.hint")} />
       {canManage ? (
         <Disclosure label={t("suppliers.add")}>
           <ActionForm

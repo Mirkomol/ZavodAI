@@ -18,7 +18,14 @@
     "settings": "Sozlamalar",
     "notifications": "Xabarlar",
     "excel": "Excel",
-    "analyst": "AI analitik"
+    "analyst": "AI analitik",
+    "more": "Menyu"
+  },
+  "navGroups": {
+    "work": "Ish stoli",
+    "process": "Jarayon",
+    "catalog": "Ma'lumotlar",
+    "admin": "Boshqaruv"
   },
   "login": {
     "title": "Tizimga kirish",
@@ -34,7 +41,16 @@
     "greeting": "Salom, {name}",
     "tasks": "Sizning qaroringiz kutilmoqda",
     "incoming": "Skladga kelayotgan yuklar",
-    "nothingYet": "Hozir sizdan kutilayotgan ish yöq. Yangi vazifa kelsa, xabar olasiz."
+    "nothingYet": "Hozir sizdan kutilayotgan ish yöq. Yangi vazifa kelsa, xabar olasiz.",
+    "hints": {
+      "admin": "Xodimlar va sozlamalarni boshqarasiz, butun zavod holatini körasiz.",
+      "director": "Zayavkalarni tasdiqlaysiz va butun zavod holatini kuzatasiz.",
+      "planner": "Buyurtma uchun yetishmagan detallarga zayavka ochasiz va uni kuzatasiz.",
+      "engineer": "Zayavkadagi detallarni tekshirasiz va chizmalarni yuklaysiz.",
+      "procurement": "Yetkazib beruvchi, narx va muddatni kiritasiz, yöldagi yukni kuzatasiz.",
+      "finance": "Zayavka narxini körib, tölovni tasdiqlaysiz.",
+      "warehouse": "Kelgan yukni qabul qilasiz va qoldiqni yuritasiz."
+    }
   },
   "roles": {
     "admin": "Administrator",
@@ -60,7 +76,8 @@
     "saved": "Saqlandi",
     "added": "Xodim qöshildi",
     "you": "siz",
-    "newPassword": "Yangi parol"
+    "newPassword": "Yangi parol",
+    "hint": "Tizimga kim kira oladi va nima qila oladi."
   },
   "audit": {
     "title": "Özgarishlar jurnali",
@@ -69,7 +86,8 @@
     "action": "Amal",
     "object": "Obyekt",
     "details": "Tafsilot",
-    "empty": "Hali özgarish yöq. Xodimlar ishni boshlagach, har bir amal shu yerda körinadi."
+    "empty": "Hali özgarish yöq. Xodimlar ishni boshlagach, har bir amal shu yerda körinadi.",
+    "hint": "Kim, qachon, nimani özgartirgani. Bu yozuvlarni öchirib bölmaydi."
   },
   "units": {
     "pcs": "dona",
@@ -124,7 +142,8 @@
     "edit": "Detal ma'lumotlari",
     "searchHint": "Kod, nom yoki bölim",
     "onlyProblems": "Faqat kam qolganlar",
-    "empty": "Hech narsa topilmadi. Qidiruv sözini qisqartirib köring yoki yangi detal qöshing."
+    "empty": "Hech narsa topilmadi. Qidiruv sözini qisqartirib köring yoki yangi detal qöshing.",
+    "hint": "Skladda nima bor, nima kutilmoqda va nima tugab qolyapti. Erkin: skladdagidan buyurtmalarga band qilingani ayrilgani."
   },
   "products": {
     "title": "Mahsulotlar (BOM)",
@@ -139,7 +158,8 @@
     "setSubmit": "BOMga yozish",
     "remove": "Olib tashlash",
     "emptyBom": "Röyxat bösh. Quyida birinchi detalni qöshing.",
-    "empty": "Hali mahsulot yöq."
+    "empty": "Hali mahsulot yöq.",
+    "hint": "Har bir lift qaysi detallardan yiğilishi. Zayavka shu röyxatdan hisoblanadi."
   },
   "orders": {
     "title": "Buyurtmalar",
@@ -162,7 +182,8 @@
     "complete": "Yakunlash",
     "cancel": "Bekor qilish",
     "shortCount": "{count, plural, =0 {Hamma detal yetarli} other {# xil detal yetmayapti}}",
-    "empty": "Hali buyurtma yöq. Avval mahsulot va uning BOM röyxatini kiriting."
+    "empty": "Hali buyurtma yöq. Avval mahsulot va uning BOM röyxatini kiriting.",
+    "hint": "Mijozlarga yasalayotgan liftlar va ularning topshirish sanasi."
   },
   "suppliers": {
     "title": "Yetkazib beruvchilar",
@@ -178,7 +199,8 @@
     "stop": "Töxtatish",
     "resume": "Qayta yoqish",
     "status": "Holat",
-    "empty": "Hali yetkazib beruvchi yöq."
+    "empty": "Hali yetkazib beruvchi yöq.",
+    "hint": "Detallarni kim yetkazadi va odatda necha kunda keladi."
   },
   "countries": {
     "UZ": "Özbekiston",
@@ -198,6 +220,15 @@
     "delivery": "Yetkazish",
     "completed": "Sklad",
     "cancelled": "Bekor qilingan"
+  },
+  "stageHelp": {
+    "draft": "Hozir planchi detallar röyxatini tuzadi va rahbarga yuboradi.",
+    "director": "Hozir rahbar miqdorlarni körib chiqadi: tasdiqlaydi yoki sabab bilan qaytaradi.",
+    "engineer": "Hozir konstruktor detallarni tekshiradi va kerakli chizmalarni yuklaydi.",
+    "procurement": "Hozir snabjeniye har detalga yetkazib beruvchi, narx va muddat kiritadi.",
+    "finance": "Hozir finans tölovni kutmoqda. Yetkazish muddati tölangan kundan sanaladi.",
+    "delivery": "Tölangan, yuk yölda. Sklad kelgan miqdorni qabul qiladi.",
+    "completed": "Tugadi: hamma detal skladga qabul qilindi."
   },
   "requisitions": {
     "title": "Zayavkalar",
@@ -256,7 +287,8 @@
     "history": "Tarix",
     "opening": "Ochildi",
     "path": "Zayavka yöli",
-    "waitingFor": "Hozir navbat: {stage}"
+    "waitingFor": "Hozir navbat: {stage}",
+    "hint": "Detal sotib olish sörovlari: planchidan skladgacha har birining qayerda turgani."
   },
   "deliveryStages": {
     "production": "Ishlab chiqarilmoqda",
@@ -304,19 +336,17 @@
     "eventStage": "{stage}",
     "eventForecast": "Kutilayotgan sana: {date}",
     "eventReceipt": "Qabul qilindi",
-    "eventWriteOff": "Qolgani kutilmaydi"
+    "eventWriteOff": "Qolgani kutilmaydi",
+    "hint": "Tölangan yuklar hozir qayerda va qachon keladi. Qizil: muddati ötgan."
   },
   "settings": {
     "title": "Sozlamalar",
     "colors": "Ogohlantirish muddatlari",
     "warnDays": "Sariq rang: muddatga necha kun qolganda",
-    "stuckDays": "Zayavka bir bosqichda necha kundan köp tursa tiqilgan hisoblanadi"
+    "stuckDays": "Zayavka bir bosqichda necha kundan köp tursa tiqilgan hisoblanadi",
+    "hint": "Yuk qachon sariq bölishi va zayavka qachon tiqilgan hisoblanishini belgilang."
   },
   "dashboard": {
-    "shaft": "Zayavkalar qaysi bölimda",
-    "shaftHint": "Har katak bitta zayavka, yetkazish qavatida bitta yuk. Qizil: tiqilib qolgan yoki kechikkan.",
-    "floor": "{total, plural, =0 {bösh} other {#}}",
-    "floorStuck": "{total} ta, shundan {stuck} tasi tiqilgan",
     "attention": "E'tibor kerak",
     "calm": "Hammasi joyida: kechikkan yuk ham, tiqilib qolgan zayavka ham yöq.",
     "more": "Yana {count} ta",
@@ -341,8 +371,18 @@
     "averageLate": "Örtacha kechikish",
     "days": "{days, plural, =0 {yöq} other {# kun}}",
     "noSuppliers": "Birinchi yuk kelgach, kim va'dasida turishi shu yerda körinadi.",
-    "lowStock": "{count, plural, other {# xil detal minimal qoldiqdan kam}}",
-    "openLowStock": "Detallarni körish"
+    "pipeline": "Zayavkalar qaysi bölimda",
+    "pipelineHint": "Zayavka chapdan öngga yuradi. Son shu bölimda turgan ishlar, yetkazishda esa yuklar soni.",
+    "stuckCount": "{count} ta tiqilgan",
+    "lateCount": "{count} ta kechikkan",
+    "tiles": {
+      "lateDeliveries": "Va'da qilingan sana ötgan",
+      "stuckRequisitions": "Bitta bölimda uzoq turib qolgan",
+      "ordersAtRisk": "Detallar muddatiga yetmasligi mumkin",
+      "itemsBelowMinimum": "Minimal qoldiqdan kam, zayavka ochish kerak",
+      "none": "Hammasi joyida",
+      "allOrdered": "Yetishmaganlarning hammasiga zayavka ochilgan"
+    }
   },
   "risk": {
     "overdue": "Muddati ötgan",
@@ -370,7 +410,8 @@
       "stockLow": "{count, plural, other {# xil detal}} minimal qoldiqdan kam. Zayavka ochish kerak.",
       "reportDaily": "Kunlik hisobot tayyor. Kechikkan yuk: {late}, tiqilgan zayavka: {stuck}, xavfdagi buyurtma: {risk}.",
       "reportWeekly": "Haftalik hisobot tayyor. Kechikkan yuk: {late}, tiqilgan zayavka: {stuck}, xavfdagi buyurtma: {risk}."
-    }
+    },
+    "hint": "Navbat sizga kelganda yoki nimadir kechikkanda shu yerda xabar chiqadi."
   },
   "telegram": {
     "title": "Telegram",
@@ -498,7 +539,8 @@
       "quoteIncomplete": "Yetkazib beruvchi, narx, valyuta va muddat birga töldirilishi kerak",
       "badCode": "Kod 2 tadan 40 tagacha belgidan iborat bölishi kerak",
       "tooShort": "Matn juda qisqa"
-    }
+    },
+    "hint": "Ma'lumotni Excelga oling, özgartiring va qaytaring. Farqlarni tizim körsatadi."
   },
   "analyst": {
     "title": "AI analitik",
@@ -517,7 +559,7 @@
       "deliveriesDueSoon": "Yaqinda kelishi kerak",
       "stuckRequisitions": "Tiqilgan zayavkalar",
       "ordersAtRisk": "Xavfdagi buyurtmalar",
-      "itemsBelowMinimum": "Minimal qoldiqdan kam detallar",
+      "itemsBelowMinimum": "Zayavka ochilmagan kam detallar",
       "requisitionsOpened": "Davrda ochilgan zayavkalar",
       "deliveriesReceived": "Davrda kelgan yuklar"
     },
@@ -534,7 +576,8 @@
       "risk": "Hozir eng katta xavf nima?",
       "late": "Qaysi yuklar kechikyapti va nega muhim?",
       "stock": "Qaysi detallar tugab qolyapti?"
-    }
+    },
+    "hint": "Tizim raqamlarni hisoblaydi, AI esa nima xavfli va avval nima qilish kerakligini tushuntiradi."
   },
   "check": {
     "title": "Zayavka tekshiruvi",

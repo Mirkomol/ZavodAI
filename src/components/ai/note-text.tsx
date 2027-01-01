@@ -15,7 +15,11 @@ function withLinks(text: string, links: Record<string, string>): ReactNode {
     const href = index % 2 === 1 ? links[part] : undefined;
     const key = `${index}.${part}`;
     return href ? (
-      <Link key={key} href={href} className="font-medium text-blueprint hover:underline">
+      <Link
+        key={key}
+        href={href}
+        className="whitespace-nowrap font-medium text-blueprint hover:underline"
+      >
         {part}
       </Link>
     ) : (

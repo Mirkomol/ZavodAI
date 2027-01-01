@@ -1,3 +1,4 @@
+import { ChevronRight } from "lucide-react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
@@ -57,16 +58,14 @@ export function AttentionList({ data }: { data: Dashboard }) {
   if (items.length === 0) return <p className="text-steel-700">{t("dashboard.calm")}</p>;
   return (
     <>
-      <ul className="divide-y divide-steel-100 rounded border border-steel-200 bg-sheet">
+      <ul className="card divide-y divide-steel-100 overflow-hidden">
         {items.slice(0, MAX_ROWS).map((item) => (
           <li key={item.key}>
-            <Link
-              href={item.href}
-              className="flex items-center gap-3 px-4 py-2.5 hover:bg-steel-50"
-            >
+            <Link href={item.href} className="flex items-center gap-3 px-4 py-3 hover:bg-steel-50">
               <span className="w-16 shrink-0 font-medium text-blueprint">{item.title}</span>
               <span className="min-w-0 flex-1 text-sm">{item.detail}</span>
               {item.badge}
+              <ChevronRight aria-hidden className="size-4 shrink-0 text-steel-300" />
             </Link>
           </li>
         ))}
