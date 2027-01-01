@@ -75,7 +75,7 @@ export default async function OrderPage({ params }: { params: Promise<{ id: stri
                   {line.code}
                 </Link>
               </Td>
-              <Td>{line.name}</Td>
+              <Td className="min-w-40">{line.name}</Td>
               <Td className="text-right">
                 <Quantity value={line.required} unit={line.unit} />
               </Td>
@@ -117,7 +117,7 @@ export default async function OrderPage({ params }: { params: Promise<{ id: stri
                         max={Math.min(line.need, line.onHand)}
                         defaultValue={Math.min(line.need, line.onHand)}
                         aria-label={t("orders.issueLabel", { item: line.code })}
-                        className="w-24 text-right"
+                        className="w-20 text-right"
                       />
                     </ActionForm>
                   ) : null}

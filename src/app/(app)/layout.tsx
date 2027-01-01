@@ -7,7 +7,7 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
   return (
     <div className="md:flex">
       <Sidebar actor={actor} />
-      <main className="min-w-0 flex-1 p-4 md:p-8">{children}</main>
+      <main className="min-w-0 flex-1 p-4 md:p-6 xl:p-8">{children}</main>
     </div>
   );
 }

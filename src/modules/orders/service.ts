@@ -1,4 +1,4 @@
-import { asc, desc, eq, sql } from "drizzle-orm";
+import { and, asc, desc, eq, inArray, lt, or, sql } from "drizzle-orm";
 import { z } from "zod";
 import { AppError } from "@/lib/errors";
 import { isUniqueViolation } from "@/lib/pg-errors";
@@ -62,18 +62,42 @@ export async function getOrder(ctx: Ctx, id: string) {
     .innerJoin(items, eq(items.id, orderRequirements.itemId))
     .where(eq(orderRequirements.orderId, id))
     .orderBy(asc(items.category), asc(items.code));
-  const stock = new Map(
-    (await listStock(ctx, { itemIds: requirements.map((line) => line.itemId) })).map((row) => [
-      row.id,
-      row,
-    ]),
-  );
+  const itemIds = requirements.map((line) => line.itemId);
+  const [stockRows, aheadRows] = await Promise.all([
+    listStock(ctx, { itemIds }),
+    ctx.db
+      .select({
+        itemId: orderRequirements.itemId,
+        total:
+          sql<number>`sum(${orderRequirements.required} - ${orderRequirements.issued})`.mapWith(
+            Number,
+          ),
+      })
+      .from(orderRequirements)
+      .innerJoin(orders, eq(orders.id, orderRequirements.orderId))
+      .where(
+        and(
+          eq(orders.status, "open"),
+          inArray(orderRequirements.itemId, itemIds),
+          or(
+            lt(orders.dueDate, order.dueDate),
+            and(eq(orders.dueDate, order.dueDate), lt(orders.number, order.number)),
+          ),
+        ),
+      )
+      .groupBy(orderRequirements.itemId),
+  ]);
+  const stock = new Map(stockRows.map((row) => [row.id, row]));
+  const ahead = new Map(aheadRows.map((row) => [row.itemId, row.total]));
 
   const lines = requirements.flatMap((line) => {
     const position = stock.get(line.itemId);
     if (!position) return [];
     const need = order.status === "open" ? roundQuantity(line.required - line.issued) : 0;
-    return [{ ...line, ...position, need, shortage: orderShortage(need, position) }];
+    const reservedAhead = ahead.get(line.itemId) ?? 0;
+    return [
+      { ...line, ...position, need, shortage: orderShortage(need, { ...position, reservedAhead }) },
+    ];
   });
   return { ...order, lines };
 }

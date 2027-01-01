@@ -54,7 +54,10 @@ export function ActionForm({
         </Button>
         <p
           role="status"
-          className={cn("text-sm", state.status === "error" ? "text-late" : "text-ok")}
+          className={cn(
+            "text-sm empty:sr-only",
+            state.status === "error" ? "text-late" : "text-ok",
+          )}
         >
           {state.status === "error" ? errors(state.code) : null}
           {state.status === "ok" ? successLabel : null}

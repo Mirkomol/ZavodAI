@@ -16,12 +16,15 @@ export function freeStock(position: Pick<StockPosition, "onHand" | "reserved">):
 
 /**
  * Bitta buyurtma uchun sotib olinadigan miqdor.
- * `need` hali berilmagan miqdor bölib, `reserved` ichida ham hisoblangan.
+ * Qoldiq va yöldagi yuk avval muddati yaqinroq buyurtmalarga ajratiladi (`reservedAhead`),
+ * shuning uchun buyurtmalar böyicha yiğindi umumiy yetishmovchilikka teng chiqadi.
  */
-export function orderShortage(need: number, position: StockPosition): number {
-  const reservedByOthers = position.reserved - need;
-  const availableForOrder = position.onHand + position.incoming - reservedByOthers;
-  return roundQuantity(Math.min(need, Math.max(0, need - availableForOrder)));
+export function orderShortage(
+  need: number,
+  supply: { onHand: number; incoming: number; reservedAhead: number },
+): number {
+  const available = Math.max(0, supply.onHand + supply.incoming - supply.reservedAhead);
+  return roundQuantity(Math.max(0, need - available));
 }
 
 /** Barcha buyurtmalar ta'minlangandan keyin qoldiqni minimal darajaga yetkazish uchun kerak miqdor. */

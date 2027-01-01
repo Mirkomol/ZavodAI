@@ -10,28 +10,43 @@ const position = (values: Partial<Parameters<typeof replenishment>[0]>) => ({
 });
 
 describe("orderShortage", () => {
+  const supply = (values: Partial<Parameters<typeof orderShortage>[1]>) => ({
+    onHand: 0,
+    incoming: 0,
+    reservedAhead: 0,
+    ...values,
+  });
+
   it("sklad bösh bölsa hammasi sotib olinadi", () => {
-    expect(orderShortage(10, position({ reserved: 10 }))).toBe(10);
+    expect(orderShortage(10, supply({}))).toBe(10);
   });
 
-  it("skladdagi qoldiq ayiriladi", () => {
-    expect(orderShortage(10, position({ onHand: 4, reserved: 10 }))).toBe(6);
+  it("skladdagi va yöldagi miqdor ayiriladi", () => {
+    expect(orderShortage(10, supply({ onHand: 4 }))).toBe(6);
+    expect(orderShortage(10, supply({ onHand: 2, incoming: 8 }))).toBe(0);
   });
 
-  it("boshqa buyurtma uchun band qoldiq hisobga olinmaydi", () => {
-    expect(orderShortage(10, position({ onHand: 8, reserved: 18 }))).toBe(10);
+  it("muddati yaqinroq buyurtmaga ajratilgani hisobga olinmaydi", () => {
+    expect(orderShortage(10, supply({ onHand: 12, reservedAhead: 8 }))).toBe(6);
   });
 
-  it("yöldagi miqdor qayta buyurtma qilinmaydi", () => {
-    expect(orderShortage(10, position({ onHand: 2, incoming: 8, reserved: 10 }))).toBe(0);
+  it("boshqalarning yetishmovchiligi bu buyurtmaga yuklanmaydi", () => {
+    expect(orderShortage(10, supply({ onHand: 5, reservedAhead: 500 }))).toBe(10);
   });
 
-  it("boshqa buyurtmalarning yetishmovchiligi bu buyurtmaga yuklanmaydi", () => {
-    expect(orderShortage(10, position({ reserved: 500 }))).toBe(10);
+  it("navbatdagi buyurtmalar yiğindisi umumiy yetishmovchilikka teng", () => {
+    const needs = [130, 50, 65];
+    let ahead = 0;
+    const total = needs.reduce((sum, need) => {
+      const shortage = orderShortage(need, supply({ onHand: 230, reservedAhead: ahead }));
+      ahead += need;
+      return sum + shortage;
+    }, 0);
+    expect(total).toBe(245 - 230);
   });
 
   it("kasr miqdorlarda yaxlitlash xatosi yöq", () => {
-    expect(orderShortage(0.3, position({ onHand: 0.1, reserved: 0.3 }))).toBe(0.2);
+    expect(orderShortage(0.3, supply({ onHand: 0.1 }))).toBe(0.2);
   });
 });
 
