@@ -34,6 +34,31 @@ describe("modellar navbati", () => {
     expect(first.doGenerateCalls).toHaveLength(1);
   });
 
+  it("osilib qolgan modelni kutmaydi, zaxiraga ötadi", async () => {
+    const stuck = new MockLanguageModelV4({
+      doGenerate: ({ abortSignal }) =>
+        new Promise((_, reject) => {
+          abortSignal?.addEventListener("abort", () => reject(abortSignal.reason));
+        }),
+    });
+    expect(await ask(withFallback([stuck, answering("zaxira")], 20))).toBe("zaxira");
+  });
+
+  it("xodim töxtatsa boshqa modelga sörov ketmaydi", async () => {
+    const second = answering("zaxira");
+    const stuck = new MockLanguageModelV4({
+      doGenerate: ({ abortSignal }) =>
+        new Promise((_, reject) => {
+          abortSignal?.addEventListener("abort", () => reject(abortSignal.reason));
+        }),
+    });
+    const model = withFallback([stuck, second]);
+    await expect(
+      generateText({ model, prompt: "salom", maxRetries: 0, abortSignal: AbortSignal.timeout(20) }),
+    ).rejects.toThrow();
+    expect(second.doGenerateCalls).toHaveLength(0);
+  });
+
   it("kalit notöğri bölsa boshqa modelni sinab vaqt ketkazmaydi", async () => {
     const second = answering("zaxira");
     await expect(ask(withFallback([failing(401), second]))).rejects.toMatchObject({

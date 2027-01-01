@@ -47,11 +47,11 @@ Butun tizim Dockerda: `docker compose --profile app up -d --build`
 
 AI'siz ham hamma hisob, ranglar va zayavka tekshiruvi ishlaydi. Izoh va chat uchun `.env` ga kalit yozing va tizimni qayta ishga tushiring:
 
-| Özgaruvchi    | Nima uchun                                                                      |
-| ------------- | ------------------------------------------------------------------------------- |
-| `AI_API_KEY`  | [Google AI Studio](https://aistudio.google.com/apikey) kaliti, tekin tarifi bor |
-| `AI_MODELS`   | Modellar, eng yaxshisi birinchi. Limiti tugasa keyingisiga ötiladi              |
-| `AI_BASE_URL` | Gemini örniga OpenAI-mos xizmat: OpenRouter, Groq yoki ichki Ollama             |
+| Özgaruvchi    | Nima uchun                                                                                   |
+| ------------- | -------------------------------------------------------------------------------------------- |
+| `AI_API_KEY`  | [Google AI Studio](https://aistudio.google.com/apikey) kaliti, tekin tarifi bor              |
+| `AI_MODELS`   | Kuchlisi birinchi, limiti kattasi oxirida. Hisobot birinchisidan, chat oxirgisidan boshlaydi |
+| `AI_BASE_URL` | Gemini örniga OpenAI-mos xizmat: OpenRouter, Groq yoki ichki Ollama                          |
 
 ### Haqiqiy ish uchun
 

@@ -8,6 +8,8 @@ export type Model = Extract<LanguageModel, { specificationVersion: "v4" }>;
 
 /** Limiti tugagan modelga shu vaqt ichida qayta murojaat qilinmaydi. */
 const COOLDOWN_MS = 60_000;
+/** Zaxirasi bor model shu vaqtda javob boshlamasa, osilib qolgan hisoblanadi. */
+const PATIENCE_MS = 15_000;
 
 const statusOf = (error: unknown) =>
   APICallError.isInstance(error) ? (error.statusCode ?? 0) : null;
@@ -20,23 +22,32 @@ function canTryNext(error: unknown): boolean {
 
 /**
  * Modellarni navbat bilan sinaydi. Tekin tarifda kuchli modelning kunlik limiti kichik,
- * shuning uchun u tugasa yengilrog'iga ötiladi va tizim javobsiz qolmaydi.
+ * shuning uchun u tugasa yengilroğiga ötiladi va tizim javobsiz qolmaydi.
  */
-export function withFallback(models: Model[]): Model {
+export function withFallback(models: Model[], patienceMs = PATIENCE_MS): Model {
   const [first] = models;
   if (!first) throw new Error("Kamida bitta model kerak");
   const restUntil = new Map<Model, number>();
 
-  async function run<T>(call: (model: Model) => PromiseLike<T>): Promise<T> {
+  async function run<T>(
+    outer: AbortSignal | undefined,
+    call: (model: Model, signal: AbortSignal | undefined) => PromiseLike<T>,
+  ): Promise<T> {
     const ready = models.filter((model) => (restUntil.get(model) ?? 0) <= Date.now());
     const queue = ready.length > 0 ? ready : models;
     for (const [index, model] of queue.entries()) {
+      const isLast = index === queue.length - 1;
+      const stuck = new AbortController();
+      const timer = isLast ? undefined : setTimeout(() => stuck.abort(), patienceMs);
       try {
-        return await call(model);
+        return await call(model, outer ? AbortSignal.any([outer, stuck.signal]) : stuck.signal);
       } catch (error) {
-        if (!canTryNext(error)) throw error;
+        if (outer?.aborted || !(stuck.signal.aborted || canTryNext(error))) throw error;
         restUntil.set(model, Date.now() + COOLDOWN_MS);
-        if (index === queue.length - 1) throw error;
+        if (isLast) throw error;
+      } finally {
+        // Javob boshlandi: endi uni yarmida uzmaymiz.
+        clearTimeout(timer);
       }
     }
     throw new Error("Model topilmadi");
@@ -47,15 +58,23 @@ export function withFallback(models: Model[]): Model {
     provider: first.provider,
     modelId: first.modelId,
     supportedUrls: {},
-    doGenerate: (options) => run((model) => model.doGenerate(options)),
-    doStream: (options) => run((model) => model.doStream(options)),
+    doGenerate: (options) =>
+      run(options.abortSignal, (model, abortSignal) =>
+        model.doGenerate({ ...options, abortSignal }),
+      ),
+    doStream: (options) =>
+      run(options.abortSignal, (model, abortSignal) => model.doStream({ ...options, abortSignal })),
   };
 }
 
-let cached: Model | null | undefined;
+let cached: { note: Model; chat: Model } | null | undefined;
 
-/** Kalit qöyilmagan bölsa null: tizim qoidalar bilan ishlayveradi, faqat AI izohi bölmaydi. */
-export function getModel(): Model | null {
+/**
+ * Kalit qöyilmagan bölsa null: tizim qoidalar bilan ishlayveradi, faqat AI izohi bölmaydi.
+ * Izoh bitta sörov va sifat muhim: kuchli modeldan boshlanadi. Chatdagi bitta savol bir nechta
+ * sörov sarflaydi: limiti katta va tez, yani röyxatdagi oxirgi modeldan boshlanadi.
+ */
+export function getModel(purpose: "note" | "chat" = "note"): Model | null {
   if (cached === undefined) {
     const { AI_API_KEY: apiKey, AI_BASE_URL: baseURL, AI_MODELS: names } = env();
     if (!apiKey && !baseURL) {
@@ -64,10 +83,11 @@ export function getModel(): Model | null {
       const provider = baseURL
         ? createOpenAICompatible({ name: "ai", baseURL, apiKey, supportsStructuredOutputs: true })
         : createGoogle({ apiKey });
-      cached = withFallback(names.map((name) => provider(name) as Model));
+      const models = names.map((name) => provider(name) as Model);
+      cached = { note: withFallback(models), chat: withFallback(models.toReversed()) };
     }
   }
-  return cached;
+  return cached?.[purpose] ?? null;
 }
 
 export function aiErrorCode(error: unknown): ErrorCode {

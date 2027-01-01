@@ -30,15 +30,21 @@ export const deliveryFact = (row: Dashboard["deliveries"]["late"][number]) => ({
   daysLate: row.deadline.daysLeft < 0 ? -row.deadline.daysLeft : undefined,
 });
 
+/** Ulguradigan buyurtmada muammo maydonlari yöq: "risk: none" ni yengil model xavf deb tushungan. */
 export const orderFact = (row: Dashboard["orders"][number]) => ({
   number: row.number,
   product: row.productName,
   quantity: row.quantity,
   dueOn: row.dueDate,
   partsReadyOn: row.readyOn,
-  risk: row.risk,
-  notOrderedLines: row.shortageLines,
-  blockingItem: row.blockingItem ? `${row.blockingItem.code} ${row.blockingItem.name}` : null,
+  onTime: row.risk === "none",
+  ...(row.risk === "none"
+    ? {}
+    : {
+        problem: row.risk,
+        notOrderedLines: row.shortageLines,
+        blockingItem: row.blockingItem && `${row.blockingItem.code} ${row.blockingItem.name}`,
+      }),
 });
 
 const stuckFact = (row: Dashboard["stuck"][number]) => ({

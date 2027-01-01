@@ -10,6 +10,7 @@ import type { Locale } from "@/i18n/locales";
 import { todayIn } from "@/lib/dates";
 import { AppError } from "@/lib/errors";
 import type { Ctx } from "@/modules/identity/context";
+import { questionLocale } from "./domain/language";
 import { BASE_RULES, chargeUsage, glossary } from "./notes";
 import { aiErrorCode, type Model } from "./provider";
 import { chatTools } from "./tools";
@@ -47,17 +48,24 @@ export async function answerChat(
   if (!model) throw new AppError("aiOff");
   await chargeUsage(ctx);
 
+  const language = questionLocale(messages.at(-1)?.text ?? "", locale);
   const agent = new ToolLoopAgent({
     model,
     maxRetries: 0,
     stopWhen: isStepCount(MAX_STEPS),
+    // Oxirgi qadamda izlash tugaydi: topilgani böyicha javob yozilsin.
+    prepareStep: ({ stepNumber }) =>
+      stepNumber === MAX_STEPS - 1 ? { toolChoice: "none" } : undefined,
     instructions: `${BASE_RULES}
 - Look the answer up with the tools before you answer. If they do not have it, say so.
 - You can only read. If asked to change something, say which page of the system does it.
 - You do not have prices, customers or contact details. Say that if asked.
-- Answer only questions about this factory's supply. Reply in the language of the question; if unsure, in ${locale === "uz" ? "Uzbek (Latin script)" : "Russian"}.
+- If asked why, or what to do, open the order, requisition or delivery in question and name the exact item, supplier or department that causes it.
+- Answer only questions about this factory's supply.
+- Write dates as DD.MM.YYYY. Call records what the glossary calls them.
 - Keep it short. Use "- " for lists. No tables and no headings.
-Today is ${todayIn(timeZone)}. Glossary: ${glossary(locale)}`,
+Today is ${todayIn(timeZone)}. Glossary: ${glossary(language)}
+Write the whole answer in ${language === "uz" ? "Uzbek (Latin script)" : "Russian"}.`,
     tools: chatTools(ctx, timeZone),
   });
   const timeout = AbortSignal.timeout(TIMEOUT_MS);

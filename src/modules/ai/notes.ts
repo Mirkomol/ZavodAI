@@ -6,6 +6,7 @@ import type { Executor } from "@/db/client";
 import type { Locale } from "@/i18n/locales";
 import { AppError } from "@/lib/errors";
 import type { RequisitionFinding } from "@/modules/analytics/requisition-check";
+import { DELIVERY_STAGES } from "@/modules/deliveries/domain/status";
 import type { Ctx } from "@/modules/identity/context";
 import { translatorFor } from "@/modules/notifications/render";
 import { STAGES } from "@/modules/requisitions/domain/workflow";
@@ -24,14 +25,18 @@ const TIMEOUT_MS = 60_000;
 const ATTEMPTS = 2;
 const LANGUAGE: Record<Locale, string> = { uz: "Uzbek (Latin script)", ru: "Russian" };
 
-const RISKS = ["overdue", "partsLate", "unknownDate", "shortage", "tight", "none"] as const;
+const RISKS = ["overdue", "partsLate", "unknownDate", "shortage", "tight"] as const;
 
 /** Ichki kodlarning odam tilidagi nomi: model "procurement" emas, "Snabjeniye" deb yozadi. */
 export function glossary(locale: Locale): string {
   const t = translatorFor(locale);
   return [
     ...STAGES.map((stage) => `${stage} = ${t(`stages.${stage}`)}`),
+    ...DELIVERY_STAGES.map((stage) => `${stage} = ${t(`deliveryStages.${stage}`)}`),
     ...RISKS.map((risk) => `${risk} = ${t(`risk.${risk}`)}`),
+    `Z- numbers = ${t("nav.requisitions")}`,
+    `Y- numbers = ${t("nav.deliveries")}`,
+    `B- numbers = ${t("nav.orders")}`,
   ].join("; ");
 }
 

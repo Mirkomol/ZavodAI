@@ -5,7 +5,7 @@ const optional = z
   .optional()
   .transform((value) => value?.trim() || undefined);
 
-const DEFAULT_MODELS = "gemini-4-hydrogen,gemini-3.8-flash,gemini-3.5-flash-lite";
+const DEFAULT_MODELS = "gemini-3.8-flash,gemini-3.5-flash-lite";
 
 const schema = z.object({
   DATABASE_URL: z.url(),
@@ -16,7 +16,7 @@ const schema = z.object({
   AI_API_KEY: optional,
   /** OpenAI bilan mos xizmat manzili (OpenRouter, Groq, Ollama). Bösh bölsa Gemini ishlatiladi. */
   AI_BASE_URL: optional.pipe(z.url().optional()),
-  /** Vergul bilan, eng yaxshisi birinchi. Biri limitga yetsa keyingisiga ötiladi. */
+  /** Vergul bilan, kuchlisi birinchi, limiti kattasi oxirida. Biri ishlamasa keyingisiga ötiladi. */
   AI_MODELS: z
     .string()
     .optional()

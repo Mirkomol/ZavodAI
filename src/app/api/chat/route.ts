@@ -13,7 +13,7 @@ export async function POST(request: Request) {
   const body: unknown = await request.json().catch(() => null);
   try {
     return await answerChat(ctx, body, {
-      model: getModel(),
+      model: getModel("chat"),
       locale: toLocale(await getLocale()),
       timeZone: env().APP_TIMEZONE,
       signal: request.signal,

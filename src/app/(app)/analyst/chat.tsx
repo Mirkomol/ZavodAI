@@ -47,7 +47,13 @@ const AI_ERRORS: readonly string[] = ["aiOff", "aiBusy", "aiLimit", "invalidInpu
 export function Chat() {
   const t = useTranslations("analyst");
   const errors = useTranslations("errors");
-  const { messages, sendMessage, status, stop, error } = useChat({ transport });
+  // Javob matnsiz tugasa (masalan vaqti tugab uzilsa) jim qolmaymiz. Xodim özi töxtatgani xato emas.
+  const [unanswered, setUnanswered] = useState(false);
+  const { messages, sendMessage, status, stop, error } = useChat({
+    transport,
+    onFinish: ({ message, isAbort, isError }) =>
+      setUnanswered(!isAbort && !isError && textOf(message).trim() === ""),
+  });
   const [question, setQuestion] = useState("");
   const formRef = useRef<HTMLFormElement>(null);
   const busy = status === "submitted" || status === "streaming";
@@ -57,6 +63,7 @@ export function Chat() {
 
   function ask(text: string) {
     if (busy || text.trim() === "") return;
+    setUnanswered(false);
     void sendMessage({ text: text.trim() });
     setQuestion("");
   }
@@ -99,10 +106,12 @@ export function Chat() {
           {t("looking")}
         </p>
       ) : null}
-      {error ? (
+      {error || unanswered ? (
         <p role="alert" className="text-sm text-late">
           {errors(
-            (AI_ERRORS.includes(error.message) ? error.message : "aiUnavailable") as ErrorCode,
+            (error && AI_ERRORS.includes(error.message)
+              ? error.message
+              : "aiUnavailable") as ErrorCode,
           )}
         </p>
       ) : null}
