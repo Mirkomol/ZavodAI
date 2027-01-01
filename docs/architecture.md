@@ -25,7 +25,12 @@ Muddat tekshiruvi ish vaqtida har soatda yuradi. Har voqeaning takrorlanmas kali
 
 `analytics/domain/readiness.ts` qoldiq va kelayotgan yukni buyurtmalarga muddat navbati bilan taqsimlaydi. Natijada har buyurtma uchun detallar töliq böladigan kun, uni ushlab turgan detal va xavf darajasi chiqadi.
 
+## Excel
+
+`excel/targets.ts` Excel orqali yuritiladigan jadvallarni belgilaydi: katalog, qoldiq, BOM va zayavka. Solishtirish `excel/domain/merge.ts` da, bazasiz test qilinadi. Yuklangan fayl avval `excel_imports` ga tushadi va xodim tasdiqlamaguncha hech narsa özgarmaydi. Import 30 kun, eksport holati 180 kun saqlanadi.
+
 ## Qarorlar
 
 - [0001: Modulli monolit](adr/0001-modular-monolith.md)
 - [0002: Raqamlarni kod hisoblaydi, AI tushuntiradi](adr/0002-deterministic-numbers.md)
+- [0003: Excel uch tomonlama solishtiriladi](adr/0003-excel-three-way-merge.md)

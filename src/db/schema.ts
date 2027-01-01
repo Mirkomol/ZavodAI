@@ -1,6 +1,7 @@
 export * from "@/modules/audit/schema";
 export * from "@/modules/catalog/schema";
 export * from "@/modules/deliveries/schema";
+export * from "@/modules/excel/schema";
 export * from "@/modules/identity/schema";
 export * from "@/modules/inventory/schema";
 export * from "@/modules/notifications/schema";

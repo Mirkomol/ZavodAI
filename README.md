@@ -15,7 +15,7 @@ Zayavkalar Excelda qölda yozilib, bölimdan bölimga alohida fayllarda yuradi. 
 - [x] Zayavka va tasdiqlash yöli
 - [x] Xarid va yetkazish nazorati (yashil, sariq, qizil)
 - [x] Rahbar paneli, xabarlar, Telegram bot
-- [ ] Excel bilan ikki tomonlama ishlash
+- [x] Excel bilan ikki tomonlama ishlash
 - [ ] AI analitik
 
 ## Ishga tushirish

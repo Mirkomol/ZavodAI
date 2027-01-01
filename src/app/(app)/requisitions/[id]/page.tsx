@@ -3,6 +3,7 @@ import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { ActionForm } from "@/components/action-form";
 import { Moment } from "@/components/day";
+import { ExcelLink } from "@/components/excel-link";
 import { Money } from "@/components/money";
 import { Quantity } from "@/components/quantity";
 import { SourceLabel } from "@/components/source-label";
@@ -186,6 +187,7 @@ export default async function RequisitionPage({ params }: { params: Promise<{ id
     <>
       <PageHeader title={requisition.number}>
         {stage === "cancelled" ? <Badge tone="neutral">{t("stages.cancelled")}</Badge> : null}
+        <ExcelLink kind="requisition" id={requisition.id} />
       </PageHeader>
       <p className="-mt-4 mb-6 flex flex-wrap gap-x-6 gap-y-1 text-steel-700">
         {requisition.orderId ? (

@@ -1,6 +1,7 @@
 import { PgBoss } from "pg-boss";
 import { createDatabase } from "@/db/client";
 import { env } from "@/lib/env";
+import { purgeExcel } from "@/modules/excel/service";
 import { scanDeadlines } from "@/modules/notifications/scan";
 import { createBot, messageSender, publishCommands } from "@/modules/telegram/bot";
 import { saveBotName } from "@/modules/telegram/links";
@@ -13,6 +14,7 @@ import { dispatchTelegram } from "@/modules/telegram/outbox";
 const { DATABASE_URL, APP_URL, APP_TIMEZONE, TELEGRAM_BOT_TOKEN } = env();
 const DISPATCH_EVERY_MS = 5_000;
 const SCAN_QUEUE = "deadline-scan";
+const PURGE_QUEUE = "excel-purge";
 
 const { db, pool } = createDatabase(DATABASE_URL);
 const boss = new PgBoss({ connectionString: DATABASE_URL });
@@ -24,6 +26,10 @@ await boss.work(SCAN_QUEUE, async () => scanDeadlines(db, APP_TIMEZONE));
 // Ish vaqtida har soatda. Ishga tushganda ham bir marta: kompyuter öchiq turgan bölishi mumkin.
 await boss.schedule(SCAN_QUEUE, "0 8-19 * * *", null, { tz: APP_TIMEZONE });
 await boss.send(SCAN_QUEUE);
+
+await boss.createQueue(PURGE_QUEUE, { retryLimit: 3, retryDelay: 60 });
+await boss.work(PURGE_QUEUE, async () => purgeExcel(db));
+await boss.schedule(PURGE_QUEUE, "30 3 * * *", null, { tz: APP_TIMEZONE, missed: "once" });
 
 const bot = TELEGRAM_BOT_TOKEN
   ? createBot({ token: TELEGRAM_BOT_TOKEN, db, timeZone: APP_TIMEZONE, appUrl: APP_URL })

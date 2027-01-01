@@ -2,7 +2,10 @@ import { Bot, type BotConfig, type Context, GrammyError } from "grammy";
 import type { Database } from "@/db/client";
 import { DEFAULT_LOCALE, LOCALES, type Locale } from "@/i18n/locales";
 import { formatDay } from "@/lib/dates";
+import { AppError } from "@/lib/errors";
 import { deliveryHref, listOpenDeliveries } from "@/modules/deliveries/service";
+import { createImport, importHref } from "@/modules/excel/service";
+import { MAX_WORKBOOK_BYTES } from "@/modules/excel/workbook";
 import type { Ctx } from "@/modules/identity/context";
 import { translatorFor } from "@/modules/notifications/render";
 import { isWaitingFor, listRequisitions, requisitionHref } from "@/modules/requisitions/service";
@@ -15,14 +18,27 @@ interface BotOptions {
   timeZone: string;
   appUrl: string;
   /** Testlarda Telegramga ulanmaslik uchun. */
+  downloadFile?: (fileId: string) => Promise<Uint8Array>;
   botInfo?: BotConfig<Context>["botInfo"];
 }
 
 /** Telegram xabari 4096 belgidan oshmasligi kerak, shuning uchun röyxat qisqartiriladi. */
 const MAX_ROWS = 15;
 
-export function createBot({ token, db, timeZone, appUrl, botInfo }: BotOptions): Bot {
+const tooBig = (size: number | undefined) => size === undefined || size > MAX_WORKBOOK_BYTES;
+
+export function createBot({ token, db, timeZone, appUrl, ...testing }: BotOptions): Bot {
+  const { botInfo } = testing;
   const bot = new Bot(token, botInfo ? { botInfo } : undefined);
+  const download =
+    testing.downloadFile ??
+    (async (fileId: string) => {
+      const file = await bot.api.getFile(fileId);
+      const url = `https://api.telegram.org/file/bot${token}/${file.file_path}`;
+      const response = await fetch(url, { signal: AbortSignal.timeout(30_000) });
+      if (!response.ok) throw new AppError("badWorkbook");
+      return new Uint8Array(await response.arrayBuffer());
+    });
   const chat = bot.chatType("private");
 
   /** Ulanmagan yoki bloklangan odam hech qanday ma'lumot ololmaydi. */
@@ -99,6 +115,25 @@ export function createBot({ token, db, timeZone, appUrl, botInfo }: BotOptions):
     linked(async (telegram, _ctx, locale) => {
       await unlinkChat(db, String(telegram.chat?.id));
       await telegram.reply(translatorFor(locale)("bot.unlinked"));
+    }),
+  );
+
+  chat.on(
+    "message:document",
+    linked(async (telegram, ctx, locale) => {
+      const t = translatorFor(locale);
+      const document = telegram.message?.document;
+      const name = document?.file_name ?? "";
+      if (!document || !name.toLowerCase().endsWith(".xlsx") || tooBig(document.file_size)) {
+        return telegram.reply(t("bot.fileHelp"));
+      }
+      try {
+        const id = await createImport(ctx, { name, content: await download(document.file_id) });
+        return telegram.reply(`${t("bot.fileReady")}\n${appUrl}${importHref(id)}`);
+      } catch (error) {
+        if (error instanceof AppError) return telegram.reply(t(`errors.${error.code}`));
+        throw error;
+      }
     }),
   );
 

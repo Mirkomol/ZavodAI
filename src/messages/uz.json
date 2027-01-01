@@ -16,7 +16,8 @@
     "requisitions": "Zayavkalar",
     "deliveries": "Yetkazish",
     "settings": "Sozlamalar",
-    "notifications": "Xabarlar"
+    "notifications": "Xabarlar",
+    "excel": "Excel"
   },
   "login": {
     "title": "Tizimga kirish",
@@ -391,7 +392,109 @@
     "commandTasks": "Sizdan kutilayotgan qarorlar",
     "commandDeliveries": "Kechikkan va muddati yaqin yuklar",
     "commandLocale": "Русский",
-    "commandUnlink": "Xabarlarni töxtatish"
+    "commandUnlink": "Xabarlarni töxtatish",
+    "fileReady": "Fayl qabul qilindi, hali hech narsa özgarmadi. Farqlarni körib, tasdiqlang:",
+    "fileHelp": "Faqat .xlsx fayl yuboring, 10 MB gacha."
+  },
+  "excel": {
+    "title": "Excel bilan ishlash",
+    "upload": "Excel faylni yuklash",
+    "uploadHint": "Tizimdan olingan fayl ham, öz shaklingizdagi fayl ham böladi. .xlsx, 10 MB va 5000 qatorgacha. Yuklash hech narsani özgartirmaydi: avval farqlarni körasiz.",
+    "file": "Fayl",
+    "uploadSubmit": "Yuklash va solishtirish",
+    "download": "Excelga chiqarish",
+    "downloads": "Tizimdan olish",
+    "downloadsHint": "Faylni özgartirib, shu yerga yoki Telegram botga qaytaring. Kök sarlavhali ustunlarni özgartirish mumkin. Zayavka va BOM fayli öz sahifasida turadi.",
+    "recent": "Mening fayllarim",
+    "noRecent": "Hali fayl yuklanmagan.",
+    "when": "Vaqt",
+    "kind": "Turi",
+    "status": "Holat",
+    "statuses": {
+      "mapping": "Ustunlarni tanlash kerak",
+      "review": "Körib chiqish kerak",
+      "applied": "Qabul qilingan"
+    },
+    "kinds": {
+      "items": "Detallar katalogi",
+      "stock": "Sklad qoldiği",
+      "bom": "Mahsulot tarkibi (BOM)",
+      "requisition": "Zayavka",
+      "newRequisition": "Yangi zayavka"
+    },
+    "fields": {
+      "code": "Kod",
+      "name": "Nomi",
+      "category": "Bölim",
+      "unit": "Birlik",
+      "minStock": "Minimal qoldiq",
+      "supplier": "Yetkazib beruvchi",
+      "sapCode": "SAP kodi",
+      "needsDrawing": "Chizma kerak",
+      "onHand": "Skladdagi miqdor",
+      "quantity": "Miqdor",
+      "unitPrice": "Birlik narxi",
+      "currency": "Valyuta",
+      "leadTimeDays": "Muddat, kun"
+    },
+    "mapping": {
+      "title": "Ustunlarni tanlash",
+      "intro": "Bu fayl tizimdan olinmagan. Qaysi ustun nimani bildirishini tekshiring. Tanlov eslab qolinadi, keyingi safar shu shakldagi fayl özi taniladi.",
+      "remembered": "Bu shakl avval ham yuklangan, ustunlar eslab qolingan tanlov böyicha qöyildi.",
+      "kind": "Faylda nima bor",
+      "sheet": "Varaq",
+      "headerRow": "Sarlavha qatori",
+      "show": "Körsatish",
+      "product": "Qaysi mahsulot",
+      "column": "{letter}: {name}",
+      "unnamed": "nomsiz",
+      "notUsed": "Ishlatilmaydi",
+      "sample": "Fayldan namuna",
+      "submit": "Farqlarni körish"
+    },
+    "review": {
+      "title": "Farqlarni körib chiqish",
+      "summary": "Özgargan: {changes}. Ziddiyat: {conflicts}. Yangi: {added}. Olib tashlangan: {removed}. Xato: {problems}. Özgarmagan: {unchanged}.",
+      "nothing": "Faylda yangi özgarish yöq: hammasi tizim bilan bir xil.",
+      "changes": "Excelda özgargan",
+      "conflicts": "Ziddiyat: ikkala tomonda ham özgargan",
+      "conflictsHint": "Siz Excelda ishlayotganingizda kimdir tizimda ham özgartirgan. Har biri uchun qaysi qiymat qolishini tanlang.",
+      "added": "Yangi qatorlar",
+      "removed": "Excelda öchirilgan qatorlar",
+      "removedHint": "Belgilanganlari tizimdan ham olib tashlanadi.",
+      "removedChanged": "Eksportdan keyin tizimda özgargan",
+      "problems": "Qabul qilib bölmaydigan qatorlar",
+      "problemsHint": "Bular ötkazib yuboriladi. Exceldagi qatorni tuzatib, faylni qayta yuklashingiz mumkin.",
+      "take": "Olish",
+      "item": "Detal",
+      "field": "Ustun",
+      "now": "Hozir tizimda",
+      "file": "Excelda",
+      "base": "Chiqarilganda",
+      "row": "Qator",
+      "problem": "Sabab",
+      "empty": "bösh",
+      "apply": "Tanlanganlarni qabul qilish",
+      "discard": "Faylni bekor qilish",
+      "done": "Özgarishlar qabul qilingan.",
+      "open": "Natijani ochish"
+    },
+    "problems": {
+      "codeMissing": "Detal kodi yozilmagan",
+      "duplicate": "Bu detal faylda bir necha marta yozilgan, qaysi biri töğriligi nomalum",
+      "unknownCode": "Katalogda bunday kod yöq",
+      "notInList": "Bu qator tizimdagi röyxatda yöq, hozir qöshib bölmaydi",
+      "deletedInSystem": "Bu qator tizimda öchirilgan",
+      "empty": "Majburiy katak bösh",
+      "badNumber": "Son emas",
+      "ambiguousNumber": "Sonni ikki xil öqish mumkin (mingmi yoki kasrmi). Katakni Excelda son qilib yozing",
+      "outOfRange": "Son ruxsat etilgan chegaradan tashqarida",
+      "unknownChoice": "Röyxatda bunday qiymat yöq",
+      "tooLong": "Matn juda uzun",
+      "quoteIncomplete": "Yetkazib beruvchi, narx, valyuta va muddat birga töldirilishi kerak",
+      "badCode": "Kod 2 tadan 40 tagacha belgidan iborat bölishi kerak",
+      "tooShort": "Matn juda qisqa"
+    }
   },
   "errors": {
     "forbidden": "Bu amal uchun ruxsatingiz yöq.",
@@ -409,6 +512,13 @@
     "quoteMissing": "Har bir detalga yetkazib beruvchi, narx va muddat kiriting.",
     "nothingToOrder": "Yetishmayotgan detal yöq yoki ularga zayavka allaqachon ochilgan.",
     "badFile": "Fayl turi yoki hajmi mos emas: PDF, DWG, DXF, STEP yoki rasm, 20 MB gacha.",
-    "overReceipt": "Kiritilgan miqdor buyurtmadan köp. Qayta sanab tekshiring."
+    "overReceipt": "Kiritilgan miqdor buyurtmadan köp. Qayta sanab tekshiring.",
+    "badWorkbook": "Excel faylni öqib bölmadi. U .xlsx formatida, 10 MB va 5000 qatorgacha bölishi kerak.",
+    "columnsMissing": "Majburiy ustunlarni tanlang: kod va miqdor (katalog uchun kod va yana bitta ustun).",
+    "columnsRepeated": "Bitta ustun ikki maydonga tanlangan.",
+    "decisionMissing": "Har bir ziddiyat uchun qaysi qiymat qolishini tanlang.",
+    "nothingSelected": "Hech qanday özgarish belgilanmagan.",
+    "excelNotEditable": "Bu fayldagi ma'lumotni hozir özgartira olmaysiz: zayavka boshqa bosqichda yoki ruxsatingiz yöq.",
+    "quoteIncomplete": "Yetkazib beruvchi, narx, valyuta va muddatni birga belgilang."
   }
 }

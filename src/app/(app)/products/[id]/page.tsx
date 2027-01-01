@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { ActionForm } from "@/components/action-form";
+import { ExcelLink } from "@/components/excel-link";
 import { Quantity } from "@/components/quantity";
 import { Field, Input, Select } from "@/components/ui/field";
 import { Empty, PageHeader, Panel } from "@/components/ui/page";
@@ -21,7 +22,9 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
 
   return (
     <>
-      <PageHeader title={`${product.code} ${product.name}`} />
+      <PageHeader title={`${product.code} ${product.name}`}>
+        <ExcelLink kind="bom" id={product.id} />
+      </PageHeader>
       <h2 className="mb-3">{t("products.bom")}</h2>
       {product.lines.length === 0 ? (
         <Empty>{t("products.emptyBom")}</Empty>

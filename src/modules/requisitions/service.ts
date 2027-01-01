@@ -321,7 +321,11 @@ export async function removeLine(ctx: Ctx, raw: z.input<typeof lineInput>) {
     if (removed.length === 0) throw new AppError("notFound");
     return files.map((file) => file.key);
   });
-  await Promise.all(keys.map(deleteFile));
+  const cleanUp = async () => {
+    await Promise.all(keys.map(deleteFile));
+  };
+  if (ctx.afterCommit) ctx.afterCommit(cleanUp);
+  else await cleanUp();
 }
 
 const quoteInput = z.object({

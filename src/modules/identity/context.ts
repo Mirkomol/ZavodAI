@@ -12,6 +12,11 @@ export interface Actor {
 export interface Ctx {
   db: Executor;
   actor: Actor;
+  /**
+   * Tashqi tranzaksiya ichida ishlaganda beriladi: fayl öchirish kabi qaytarib bölmaydigan ish
+   * faqat hammasi saqlangandan keyin bajariladi.
+   */
+  afterCommit?: (work: () => Promise<void>) => void;
 }
 
 export function requirePermission(ctx: Ctx, permission: Permission): void {
