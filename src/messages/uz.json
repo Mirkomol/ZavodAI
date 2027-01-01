@@ -17,7 +17,8 @@
     "deliveries": "Yetkazish",
     "settings": "Sozlamalar",
     "notifications": "Xabarlar",
-    "excel": "Excel"
+    "excel": "Excel",
+    "analyst": "AI analitik"
   },
   "login": {
     "title": "Tizimga kirish",
@@ -365,7 +366,9 @@
       "deliveryWarn": "{number} ({supplier}) muddatiga {days, plural, =0 {bugun yetdi} other {# kun qoldi}}.",
       "deliveryLate": "{number} ({supplier}) {days, plural, other {# kun kechikdi}}.",
       "deliverySlipped": "{number} kutilayotgan sanasi {date} ga surildi. Sabab: {reason}",
-      "stockLow": "{count, plural, other {# xil detal}} minimal qoldiqdan kam. Zayavka ochish kerak."
+      "stockLow": "{count, plural, other {# xil detal}} minimal qoldiqdan kam. Zayavka ochish kerak.",
+      "reportDaily": "Kunlik hisobot tayyor. Kechikkan yuk: {late}, tiqilgan zayavka: {stuck}, xavfdagi buyurtma: {risk}.",
+      "reportWeekly": "Haftalik hisobot tayyor. Kechikkan yuk: {late}, tiqilgan zayavka: {stuck}, xavfdagi buyurtma: {risk}."
     }
   },
   "telegram": {
@@ -496,6 +499,57 @@
       "tooShort": "Matn juda qisqa"
     }
   },
+  "analyst": {
+    "title": "AI analitik",
+    "daily": "Kunlik",
+    "weekly": "Haftalik",
+    "report": "Hisobot",
+    "asOf": "{day} holati",
+    "refresh": "Hozirgi holatni tahlil qilish",
+    "noReport": "Hisobot hali yöq. Har ish kuni ertalab 8:00 da özi tayyorlanadi, hozir ham sörashingiz mumkin.",
+    "noNote": "AI izohi yöq, quyidagi raqamlarni tizim hisoblagan.",
+    "whatToDo": "Nima qilish kerak",
+    "calm": "Kechikkan yuk, tiqilgan zayavka va xavfdagi buyurtma yöq.",
+    "numbers": "Raqamlar",
+    "totals": {
+      "lateDeliveries": "Kechikkan yuklar",
+      "deliveriesDueSoon": "Yaqinda kelishi kerak",
+      "stuckRequisitions": "Tiqilgan zayavkalar",
+      "ordersAtRisk": "Xavfdagi buyurtmalar",
+      "itemsBelowMinimum": "Minimal qoldiqdan kam detallar",
+      "requisitionsOpened": "Davrda ochilgan zayavkalar",
+      "deliveriesReceived": "Davrda kelgan yuklar"
+    },
+    "chat": "Savol berish",
+    "ask": "Savolingiz",
+    "placeholder": "Masalan: qaysi buyurtma kechikadi?",
+    "send": "Yuborish",
+    "stop": "Töxtatish",
+    "looking": "Ma'lumotlarni qarayapman",
+    "you": "Siz",
+    "privacy": "Savol tashqi AI xizmatiga yuboriladi. Narx, mijoz va shaxsiy ma'lumotni yozmang. Narxlar AI'ga berilmaydi.",
+    "off": "AI hali ulanmagan. Administrator .env faylidagi AI_API_KEY ga kalit yozib, tizimni qayta ishga tushirishi kerak. Hisobot va tekshiruvlar usiz ham ishlaydi.",
+    "examples": {
+      "risk": "Hozir eng katta xavf nima?",
+      "late": "Qaysi yuklar kechikyapti va nega muhim?",
+      "stock": "Qaysi detallar tugab qolyapti?"
+    }
+  },
+  "check": {
+    "title": "Zayavka tekshiruvi",
+    "clean": "Xato topilmadi: miqdorlar hisobga mos.",
+    "explain": "AI izohini olish",
+    "kinds": {
+      "forgotten": "Unutilgan: buyurtmaga {expected} {unit} kerak, zayavkada yöq",
+      "short": "Kam: {quantity} {unit} yozilgan, {expected} kerak",
+      "excess": "Ortiqcha: {quantity} {unit} yozilgan, {expected} kerak",
+      "alreadyHave": "Skladda bor: {quantity} {unit} söralgan, bösh turgani {expected}",
+      "duplicate": "Takror: {numbers} zayavkasida ham söralgan",
+      "unusual": "Odatdan farqli: {quantity} {unit}, odatda {expected}",
+      "fractional": "Kasr miqdor: {quantity} {unit}",
+      "late": "Kechikadi: {date} da keladi, buyurtma muddati {dueDate}"
+    }
+  },
   "errors": {
     "forbidden": "Bu amal uchun ruxsatingiz yöq.",
     "notFound": "Yozuv topilmadi. U öchirilgan bölishi mumkin.",
@@ -519,6 +573,10 @@
     "decisionMissing": "Har bir ziddiyat uchun qaysi qiymat qolishini tanlang.",
     "nothingSelected": "Hech qanday özgarish belgilanmagan.",
     "excelNotEditable": "Bu fayldagi ma'lumotni hozir özgartira olmaysiz: zayavka boshqa bosqichda yoki ruxsatingiz yöq.",
-    "quoteIncomplete": "Yetkazib beruvchi, narx, valyuta va muddatni birga belgilang."
+    "quoteIncomplete": "Yetkazib beruvchi, narx, valyuta va muddatni birga belgilang.",
+    "aiOff": "AI hali ulanmagan: .env faylida AI_API_KEY yöq.",
+    "aiBusy": "AI'ning tekin limiti hozircha tugadi. Birozdan keyin yana urinib köring.",
+    "aiUnavailable": "AI javob bermadi. Birozdan keyin yana urinib köring. Raqamlar va tekshiruvlar ishlayapti.",
+    "aiLimit": "Bir soatda 30 tadan köp sörov yuborib bölmaydi. Keyinroq urinib köring."
   }
 }

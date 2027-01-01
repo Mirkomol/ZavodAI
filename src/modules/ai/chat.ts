@@ -1,0 +1,78 @@
+import {
+  createUIMessageStreamResponse,
+  isStepCount,
+  type ModelMessage,
+  ToolLoopAgent,
+  toUIMessageStream,
+} from "ai";
+import { z } from "zod";
+import type { Locale } from "@/i18n/locales";
+import { todayIn } from "@/lib/dates";
+import { AppError } from "@/lib/errors";
+import type { Ctx } from "@/modules/identity/context";
+import { BASE_RULES, chargeUsage, glossary } from "./notes";
+import { aiErrorCode, type Model } from "./provider";
+import { chatTools } from "./tools";
+
+export const MAX_QUESTION = 1000;
+export const MAX_HISTORY = 12;
+const MAX_STEPS = 6;
+const TIMEOUT_MS = 90_000;
+
+/** Brauzerdan faqat matn olinadi: vosita javobini soxtalashtirib yuborib bölmaydi. */
+export const chatInput = z.object({
+  messages: z
+    .array(z.object({ role: z.enum(["user", "assistant"]), text: z.string().max(8000) }))
+    .min(1)
+    .max(MAX_HISTORY)
+    .refine((messages) => {
+      const last = messages.at(-1);
+      return last?.role === "user" && last.text.trim() !== "" && last.text.length <= MAX_QUESTION;
+    }),
+});
+
+interface ChatOptions {
+  model: Model | null;
+  locale: Locale;
+  timeZone: string;
+  signal?: AbortSignal;
+}
+
+export async function answerChat(
+  ctx: Ctx,
+  raw: unknown,
+  { model, locale, timeZone, signal }: ChatOptions,
+): Promise<Response> {
+  const { messages } = chatInput.parse(raw);
+  if (!model) throw new AppError("aiOff");
+  await chargeUsage(ctx);
+
+  const agent = new ToolLoopAgent({
+    model,
+    maxRetries: 0,
+    stopWhen: isStepCount(MAX_STEPS),
+    instructions: `${BASE_RULES}
+- Look the answer up with the tools before you answer. If they do not have it, say so.
+- You can only read. If asked to change something, say which page of the system does it.
+- You do not have prices, customers or contact details. Say that if asked.
+- Answer only questions about this factory's supply. Reply in the language of the question; if unsure, in ${locale === "uz" ? "Uzbek (Latin script)" : "Russian"}.
+- Keep it short. Use "- " for lists. No tables and no headings.
+Today is ${todayIn(timeZone)}. Glossary: ${glossary(locale)}`,
+    tools: chatTools(ctx, timeZone),
+  });
+  const timeout = AbortSignal.timeout(TIMEOUT_MS);
+  const result = await agent.stream({
+    messages: messages.map(({ role, text }): ModelMessage => ({ role, content: text })),
+    abortSignal: signal ? AbortSignal.any([signal, timeout]) : timeout,
+  });
+  return createUIMessageStreamResponse({
+    stream: toUIMessageStream({
+      stream: result.stream,
+      sendReasoning: false,
+      onError: (error) => {
+        console.error("AI chat xatosi:", error instanceof Error ? error.name : "nomalum xato");
+        return aiErrorCode(error);
+      },
+    }),
+  });
+}

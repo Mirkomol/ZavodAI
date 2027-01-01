@@ -1,6 +1,10 @@
 import { PgBoss } from "pg-boss";
 import { createDatabase } from "@/db/client";
 import { env } from "@/lib/env";
+import { purgeAi } from "@/modules/ai/notes";
+import { getModel } from "@/modules/ai/provider";
+import { publishReport } from "@/modules/ai/reports";
+import { REPORT_KINDS } from "@/modules/ai/schema";
 import { purgeExcel } from "@/modules/excel/service";
 import { scanDeadlines } from "@/modules/notifications/scan";
 import { createBot, messageSender, publishCommands } from "@/modules/telegram/bot";
@@ -14,7 +18,10 @@ import { dispatchTelegram } from "@/modules/telegram/outbox";
 const { DATABASE_URL, APP_URL, APP_TIMEZONE, TELEGRAM_BOT_TOKEN } = env();
 const DISPATCH_EVERY_MS = 5_000;
 const SCAN_QUEUE = "deadline-scan";
-const PURGE_QUEUE = "excel-purge";
+const PURGE_QUEUE = "purge";
+const REPORT_QUEUES = { daily: "report-daily", weekly: "report-weekly" } as const;
+/** Ish boshlanishidan oldin tayyor bölsin: dushanba haftalik, qolgan ish kunlari kunlik. */
+const REPORT_TIMES = { daily: "0 8 * * 2-6", weekly: "0 8 * * 1" } as const;
 
 const { db, pool } = createDatabase(DATABASE_URL);
 const boss = new PgBoss({ connectionString: DATABASE_URL });
@@ -28,8 +35,18 @@ await boss.schedule(SCAN_QUEUE, "0 8-19 * * *", null, { tz: APP_TIMEZONE });
 await boss.send(SCAN_QUEUE);
 
 await boss.createQueue(PURGE_QUEUE, { retryLimit: 3, retryDelay: 60 });
-await boss.work(PURGE_QUEUE, async () => purgeExcel(db));
+await boss.work(PURGE_QUEUE, async () => {
+  await purgeExcel(db);
+  await purgeAi(db);
+});
 await boss.schedule(PURGE_QUEUE, "30 3 * * *", null, { tz: APP_TIMEZONE, missed: "once" });
+
+for (const kind of REPORT_KINDS) {
+  const queue = REPORT_QUEUES[kind];
+  await boss.createQueue(queue, { retryLimit: 3, retryDelay: 60 });
+  await boss.work(queue, async () => publishReport(db, getModel(), kind, APP_TIMEZONE));
+  await boss.schedule(queue, REPORT_TIMES[kind], null, { tz: APP_TIMEZONE, missed: "once" });
+}
 
 const bot = TELEGRAM_BOT_TOKEN
   ? createBot({ token: TELEGRAM_BOT_TOKEN, db, timeZone: APP_TIMEZONE, appUrl: APP_URL })

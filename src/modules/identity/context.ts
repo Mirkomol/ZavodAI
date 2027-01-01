@@ -19,6 +19,12 @@ export interface Ctx {
   afterCommit?: (work: () => Promise<void>) => void;
 }
 
+/** Fon ishi nomidan faqat öqiydi, shuning uchun bazada bunday xodim kerak emas. */
+export const systemCtx = (db: Executor): Ctx => ({
+  db,
+  actor: { id: "system", name: "ZavodAI", role: "admin" },
+});
+
 export function requirePermission(ctx: Ctx, permission: Permission): void {
   if (!can(ctx.actor.role, permission)) {
     throw new AppError("forbidden", `${ctx.actor.role} uchun ${permission} ruxsati yöq`);

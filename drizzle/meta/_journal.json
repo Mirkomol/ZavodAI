@@ -43,6 +43,13 @@
       "when": 1798810310801,
       "tag": "0005_excel",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1798811038243,
+      "tag": "0006_ai",
+      "breakpoints": true
     }
   ]
 }

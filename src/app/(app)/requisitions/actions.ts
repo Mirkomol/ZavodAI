@@ -1,8 +1,13 @@
 "use server";
 
+import { getLocale } from "next-intl/server";
+import { toLocale } from "@/i18n/locales";
 import { type ActionState, runAction, runAndOpen } from "@/lib/action";
 import { env } from "@/lib/env";
 import { AppError } from "@/lib/errors";
+import { explainRequisition } from "@/modules/ai/notes";
+import { getModel } from "@/modules/ai/provider";
+import { reviewRequisition } from "@/modules/analytics/requisition-check";
 import {
   addDrawing,
   addLine,
@@ -14,6 +19,7 @@ import {
   createFromOrder,
   createManual,
   createReplenishment,
+  getRequisition,
   lineInput,
   MAX_DRAWING_BYTES,
   manualInput,
@@ -98,4 +104,14 @@ export async function returnAction(_: ActionState, form: FormData): Promise<Acti
 
 export async function cancelAction(_: ActionState, form: FormData): Promise<ActionState> {
   return runAction((ctx) => cancelRequisition(ctx, cancelInput.parse(Object.fromEntries(form))));
+}
+
+/** Topilgan xatolar bazadan qayta hisoblanadi: brauzerdan kelgan matn AI'ga yuborilmaydi. */
+export async function explainAction(_: ActionState, form: FormData): Promise<ActionState> {
+  const locale = toLocale(await getLocale());
+  return runAction(async (ctx) => {
+    const requisition = await getRequisition(ctx, String(form.get("id")));
+    const findings = await reviewRequisition(ctx, requisition, env().APP_TIMEZONE);
+    await explainRequisition(ctx, getModel(), requisition, findings, locale);
+  });
 }

@@ -29,8 +29,19 @@ Muddat tekshiruvi ish vaqtida har soatda yuradi. Har voqeaning takrorlanmas kali
 
 `excel/targets.ts` Excel orqali yuritiladigan jadvallarni belgilaydi: katalog, qoldiq, BOM va zayavka. Solishtirish `excel/domain/merge.ts` da, bazasiz test qilinadi. Yuklangan fayl avval `excel_imports` ga tushadi va xodim tasdiqlamaguncha hech narsa özgarmaydi. Import 30 kun, eksport holati 180 kun saqlanadi.
 
+## AI
+
+AI tayyor raqamni tushuntiradi, özi hech narsa hisoblamaydi va yozmaydi.
+
+- **Zayavka tekshiruvi** (`analytics/domain/requisition-check.ts`): unutilgan, kam, ortiqcha, takror, odatdan farqli va kechikadigan detallarni qoidalar topadi. AI ularni faqat sörov bilan izohlaydi, izoh ma'lumot xeshi böyicha keshlanadi.
+- **Hisobot**: worker ish kunlari 8:00 da yozadi (dushanba haftalik). AI javob bermasa ham raqamlar bilan chiqadi.
+- **Chat**: faqat öqiydigan vositalar, xodimning öz `Ctx` si bilan.
+
+Modelga ketadigan maydonlar `ai/facts.ts`, `ai/tools.ts` va `ai/notes.ts` da nomma-nom yozilgan. Himoya tafsilotlari: [ADR 0004](adr/0004-ai-boundaries.md).
+
 ## Qarorlar
 
 - [0001: Modulli monolit](adr/0001-modular-monolith.md)
 - [0002: Raqamlarni kod hisoblaydi, AI tushuntiradi](adr/0002-deterministic-numbers.md)
 - [0003: Excel uch tomonlama solishtiriladi](adr/0003-excel-three-way-merge.md)
+- [0004: AI chegaralari](adr/0004-ai-boundaries.md)

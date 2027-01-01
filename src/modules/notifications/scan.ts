@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import type { Executor } from "@/db/client";
 import { todayIn } from "@/lib/dates";
 import { deliveryHref, listOpenDeliveries } from "@/modules/deliveries/service";
-import type { Ctx } from "@/modules/identity/context";
+import { systemCtx } from "@/modules/identity/context";
 import { stagePermission, stageWait } from "@/modules/requisitions/domain/workflow";
 import {
   listReplenishment,
@@ -12,12 +12,6 @@ import {
 import { getSettings } from "@/modules/settings/service";
 import { lateReminderKey } from "./domain/kinds";
 import { notify } from "./service";
-
-/** Fon ishi nomidan faqat öqiydi, shuning uchun bazada bunday xodim kerak emas. */
-const systemCtx = (db: Executor): Ctx => ({
-  db,
-  actor: { id: "system", name: "ZavodAI", role: "admin" },
-});
 
 /**
  * Muddat va tiqilishlarni tekshiradi. Istalgancha qayta chaqirish mumkin:

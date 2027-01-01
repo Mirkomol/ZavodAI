@@ -9,6 +9,7 @@ import {
   type LucideIcon,
   Network,
   Settings,
+  Sparkles,
   Truck,
   Users,
   Warehouse,
@@ -34,6 +35,7 @@ interface NavItem {
 
 const ITEMS: NavItem[] = [
   { href: "/", key: "home", icon: House },
+  { href: "/analyst", key: "analyst", icon: Sparkles },
   { href: "/notifications", key: "notifications", icon: Bell },
   {
     href: "/requisitions",

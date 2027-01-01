@@ -21,6 +21,7 @@ import { totalsByCurrency } from "@/modules/requisitions/currencies";
 import {
   canCancel,
   canEdit,
+  isWorkStage,
   needsReapproval,
   returnTargets,
   stagePermission,
@@ -41,6 +42,7 @@ import {
   saveLinesAction,
 } from "../actions";
 import { QuoteFields } from "./quote-fields";
+import { RequisitionCheck } from "./requisition-check";
 
 const APPROVE_LABEL = {
   draft: "toDirector",
@@ -204,6 +206,9 @@ export default async function RequisitionPage({ params }: { params: Promise<{ id
       <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-[13rem_minmax(0,1fr)]">
         {stage === "cancelled" ? null : <StageShaft stage={stage} />}
         <div className="grid min-w-0 gap-6">
+          {isWorkStage(stage) && lines.length > 0 ? (
+            <RequisitionCheck requisition={requisition} />
+          ) : null}
           {lines.length === 0 ? (
             <Empty>{t("requisitions.noLines")}</Empty>
           ) : edit.quantity ? (

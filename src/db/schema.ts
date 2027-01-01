@@ -1,3 +1,4 @@
+export * from "@/modules/ai/schema";
 export * from "@/modules/audit/schema";
 export * from "@/modules/catalog/schema";
 export * from "@/modules/deliveries/schema";

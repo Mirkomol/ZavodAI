@@ -22,6 +22,10 @@ export const ERROR_CODES = [
   "excelNotEditable",
   "duplicateCode",
   "insufficientStock",
+  "aiOff",
+  "aiBusy",
+  "aiUnavailable",
+  "aiLimit",
   "unexpected",
 ] as const;
 

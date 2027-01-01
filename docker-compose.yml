@@ -7,6 +7,9 @@ x-app-env: &app-env
   APP_TIMEZONE: ${APP_TIMEZONE:-Asia/Tashkent}
   STORAGE_DIR: /data/storage
   TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+  AI_API_KEY: ${AI_API_KEY:-}
+  AI_BASE_URL: ${AI_BASE_URL:-}
+  AI_MODELS: ${AI_MODELS:-}
 
 services:
   db:

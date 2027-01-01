@@ -96,7 +96,13 @@ export async function getOrder(ctx: Ctx, id: string) {
     const need = order.status === "open" ? roundQuantity(line.required - line.issued) : 0;
     const reservedAhead = ahead.get(line.itemId) ?? 0;
     return [
-      { ...line, ...position, need, shortage: orderShortage(need, { ...position, reservedAhead }) },
+      {
+        ...line,
+        ...position,
+        need,
+        reservedAhead,
+        shortage: orderShortage(need, { ...position, reservedAhead }),
+      },
     ];
   });
   return { ...order, lines };
